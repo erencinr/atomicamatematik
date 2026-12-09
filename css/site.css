@@ -651,3 +651,53 @@ main > .bolum:not(.beyaz):not(.tabela):not(.degerlendirme):not(.mt){background-i
   .ust .logo img{height:26px}
   .ust .logo-alt{font-size:9.5px}
 }
+
+/* Atomica yöntemi: seviye sekmeleri içinde konu akordeonu */
+.sev-giris{max-width:62ch;color:var(--yazi-ikincil);margin:0 0 18px}
+.konular{border-top:1px solid var(--cizgi,#d9dbe6)}
+.konu{border-bottom:1px solid var(--cizgi,#d9dbe6)}
+.konu summary{list-style:none;display:flex;align-items:center;gap:16px;padding:16px 4px;cursor:pointer;font:600 19px/1.25 Rubik,sans-serif;color:var(--lacivert,#1b1f4b)}
+.konu summary::-webkit-details-marker{display:none}
+.konu summary::after{content:"";margin-left:auto;width:12px;height:12px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-3px);transition:transform .2s;opacity:.6}
+.konu[open] summary::after{transform:rotate(-135deg)}
+.konu summary:hover{color:var(--mor)}
+.konu-ikon{flex:none;width:40px;height:40px;display:grid;place-items:center;color:var(--mor)}
+.konu-ikon svg{width:32px;height:32px}
+.konu-ic{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;padding:0 4px 24px 60px;align-items:start}
+.konu-ic p{margin:0;max-width:52ch}
+.konu-ornek{display:flex;flex-direction:column;gap:6px;padding:16px 20px;border:1px solid var(--cizgi,#d9dbe6);border-radius:6px;background:#fff radial-gradient(circle,#c9cce0 1px,transparent 1.2px) 0 0/16px 16px;font:500 19px/1.4 Rubik,sans-serif;color:var(--lacivert,#1b1f4b);font-variant-numeric:tabular-nums}
+.konu-ornek b{color:var(--mor);font-weight:700}
+.kesir{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.05;font-size:.85em;margin:0 2px}
+.kesir b{color:inherit;font-weight:inherit}
+.kesir b:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}
+.konu-ornek > span > b .kesir,.konu-ornek b .kesir b{color:var(--mor)}
+
+/* Beş yol: fotoğraflı sıra, 3 + 2 */
+.bes-yol{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(6,1fr);gap:36px 28px;counter-reset:yol}
+.bes-yol li{grid-column:span 2;counter-increment:yol;position:relative}
+.bes-yol li:nth-child(4){grid-column:2 / span 2}
+.bes-yol .foto{aspect-ratio:4/3;border:1px solid var(--cizgi,#d9dbe6);border-radius:6px;background:#f4f5fa radial-gradient(circle,#c9cce0 1px,transparent 1.2px) 0 0/14px 14px;display:grid;place-items:center;text-align:center;padding:12px;margin-bottom:14px}
+.bes-yol .foto span{font-size:13px;color:#8a8ea8}
+.bes-yol h3{margin:0 0 6px;font-size:21px;display:flex;align-items:baseline;gap:10px}
+.bes-yol h3::before{content:counter(yol);font:700 15px/1 Rubik,sans-serif;color:var(--mor);min-width:14px}
+.bes-yol p{margin:0;max-width:34ch}
+.ortala-dugme{text-align:center;margin:40px 0 0}
+
+/* Sonuç çubukları: değer gelene kadar boş, taralı */
+.sonuc-cubuklar{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.sonuc-cubuklar .cubuk{height:14px;border-radius:2px;background:repeating-linear-gradient(135deg,#e4e6f0 0 6px,#c8cce0 6px 12px);box-shadow:inset 0 0 0 1px #c8cce0;overflow:hidden;margin-bottom:16px}
+.sonuc-cubuklar .cubuk i{display:block;height:100%;width:var(--oran,0%);background:var(--mor)}
+.sonuc-cubuklar li:nth-child(2) .cubuk i{background:var(--mavi)}
+.sonuc-cubuklar li:nth-child(3) .cubuk i{background:var(--amber)}
+.sonuc-cubuklar > li > b{display:block;font:700 44px/1 Rubik,sans-serif;color:var(--lacivert,#1b1f4b);margin-bottom:10px}
+.sonuc-cubuklar p{margin:0;max-width:30ch}
+
+@media (max-width:900px){
+  .konu-ic{grid-template-columns:1fr;padding-left:4px;gap:16px}
+  .bes-yol{grid-template-columns:1fr 1fr;gap:28px 18px}
+  .bes-yol li,.bes-yol li:nth-child(4){grid-column:auto}
+  .sonuc-cubuklar{grid-template-columns:1fr;gap:28px}
+}
+@media (max-width:520px){.bes-yol{grid-template-columns:1fr}}
+#seviye-baslik ~ .sekmeli [role=tab],.bolum[aria-labelledby=seviye-baslik] .sekmeli [role=tab]{font-size:18px;padding:14px 22px}
+.bes-yol img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px;margin-bottom:14px;background:#eceef6}

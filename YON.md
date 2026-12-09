@@ -15,6 +15,7 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
 - giris.webp, koridor-pano.webp: atölyenin gerçek fotoğrafları (public/atolye, ChatGPT'de düzeltilmiş).
 - sinif-duzeni.webp: atölye sınıfı (public/atolye).
 - atomica-hero-mj.webp: Midjourney ile üretilmiş (adı "mj"); gerçek atölye fotoğrafıyla değiştirilmeli.
+- yol-*-yz.webp (Atomica yöntemi, "Bir kavram, beş yoldan"): ChatGPT ile üretildi, atölye fotoğrafı referans verildi. Kaynak PNG'ler img/kaynak/ (repoya girmez). Gerçek atölye fotoğraflarıyla değiştirilmeli.
 - Oyun kapakları: matematikatolye.com'un kendi çizimleri (public/kapaklar).
 
 ## Uydurulmayanlar (Eren'den gelecek)
