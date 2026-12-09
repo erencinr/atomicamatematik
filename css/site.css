@@ -723,3 +723,16 @@ main > .bolum:not(.beyaz):not(.tabela):not(.degerlendirme):not(.mt){background-i
 /* Programlarımız: hero'ya yakın dursun, başlık mor */
 #programlar{padding-top:clamp(36px,4vw,56px)}
 #prog-baslik{color:var(--mor)}
+
+/* Ana sayfa: Farkımız ne? */
+.farklar3{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.farklar3 img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:6px;margin-bottom:16px}
+.farklar3 h3{margin:0 0 6px;font-size:22px}
+.farklar3 p{margin:0 0 12px;color:var(--yazi-ikincil);max-width:40ch}
+.farklar3 a{font-weight:600;color:var(--logo)}
+.farklar3 a::after{content:"";display:inline-block;width:7px;height:7px;margin-left:8px;border-right:2px solid currentColor;border-top:2px solid currentColor;transform:rotate(45deg) translateY(-1px)}
+/* Ana sayfa: atölye ve çevrimiçi, yan yana */
+.ikili > img{width:100%;aspect-ratio:5/4;object-fit:cover;border-radius:10px}
+.ikili-dugmeler{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+#ana-sss .sss{max-width:860px}
+@media (max-width:900px){.farklar3{grid-template-columns:1fr;gap:36px}.farklar3 img{aspect-ratio:16/9}.ikili{grid-template-columns:1fr}}
