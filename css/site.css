@@ -720,3 +720,6 @@ main > .bolum:not(.beyaz):not(.tabela):not(.degerlendirme):not(.mt){background-i
 .programlar-okul a{color:var(--logo);font-weight:600}
 @media (max-width:1000px){.programlar{grid-template-columns:1fr 1fr}.program:last-child{grid-column:1 / -1;display:grid;grid-template-columns:1fr 1fr}.program:last-child > img{height:100%}}
 @media (max-width:640px){.programlar{grid-template-columns:1fr}.program:last-child{display:flex}.program:last-child > img{height:auto}}
+/* Programlarımız: hero'ya yakın dursun, başlık mor */
+#programlar{padding-top:clamp(36px,4vw,56px)}
+#prog-baslik{color:var(--mor)}
