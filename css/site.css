@@ -747,3 +747,16 @@ main > .bolum:not(.beyaz):not(.tabela):not(.degerlendirme):not(.mt){background-i
 /* Üst bant: telefon ikonu yeşil (aynı numara WhatsApp) */
 .ust-tel .tel-ikon{background:#25d366;color:#05351a}
 .ust-tel:hover .tel-ikon{background:#2ee077}
+/* Atölye adresleri */
+.yerler a{color:#fff;font-size:15px;font-weight:600;white-space:nowrap}
+.harita{margin-left:16px}
+/* Atölye slaytı: atölye açma çağrısı */
+.atolye-ac{max-width:470px;border-top:1px solid rgba(255,255,255,.28);padding-top:18px}
+.atolye-ac-baslik{font-weight:700;font-size:19px;color:#fff}
+.atolye-ac p:not(.atolye-ac-baslik){margin:6px 0 16px;font-size:15.5px;line-height:1.5;color:rgba(255,255,255,.9)}
+/* Atölye slaytı: sol sütun ferahlasın */
+.slayt-1 h2{font-size:clamp(30px,3.3vw,44px);max-width:none}
+.slayt-1 .yerler{margin:18px 0 0;gap:6px}
+.slayt-1 .yerler li{padding:9px 16px}
+.slayt-1 .atolye-ac{margin-top:22px;padding-top:16px}
+.slayt-1 .atolye-ac .dugme{padding:12px 22px}

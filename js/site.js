@@ -162,16 +162,6 @@
     }));
   }
 
-  // Atölye bul (taslak: liste henüz yok)
-  const bul = $('bul');
-  if (bul) bul.addEventListener('submit', e => {
-    e.preventDefault();
-    const yer = $('bul-yer').value.trim();
-    $('bul-sonuc').textContent = yer
-      ? `"${yer}" için atölye listesi taslakta henüz yok. Atölyeler eklenince en yakını burada görünecek.`
-      : 'Bir il ya da ilçe yazın.';
-  });
-
   // Üç yol: üçgen ve liste birbirini vurgular
   const duzen = $('yollar-duzen'), ucgen = $('ucgen');
   if (duzen && ucgen) {
