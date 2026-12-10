@@ -738,3 +738,9 @@ main > .bolum:not(.beyaz):not(.tabela):not(.degerlendirme):not(.mt){background-i
 @media (max-width:900px){.farklar3{grid-template-columns:1fr;gap:36px}.farklar3 img{aspect-ratio:16/9}.ikili{grid-template-columns:1fr}}
 /* Uygulama sayfası: kademe notu */
 .uyg-not{margin-top:18px;font-size:15px;color:rgba(255,255,255,.88);max-width:46ch}
+/* Üst bant: telefon numarası ve sınav düğmesi */
+@media (max-width:1559px){.ust-tel .tel-no{display:none}}
+.ust-sinav .kisa{display:none}
+@media (min-width:1081px) and (max-width:1279px){.ust-sinav .uzun{display:none}.ust-sinav .kisa{display:inline}}
+@media (min-width:1081px) and (max-width:1439px){.ust .ust-sinav{padding-inline:14px;font-size:14px}}
+@media (min-width:1560px){.ust .ic{max-width:calc(var(--en) + 120px)}}
