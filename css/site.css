@@ -744,3 +744,6 @@ main > .bolum:not(.beyaz):not(.tabela):not(.degerlendirme):not(.mt){background-i
 @media (min-width:1081px) and (max-width:1279px){.ust-sinav .uzun{display:none}.ust-sinav .kisa{display:inline}}
 @media (min-width:1081px) and (max-width:1439px){.ust .ust-sinav{padding-inline:14px;font-size:14px}}
 @media (min-width:1560px){.ust .ic{max-width:calc(var(--en) + 120px)}}
+/* Üst bant: telefon ikonu yeşil (aynı numara WhatsApp) */
+.ust-tel .tel-ikon{background:#25d366;color:#05351a}
+.ust-tel:hover .tel-ikon{background:#2ee077}
