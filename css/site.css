@@ -736,3 +736,5 @@ main > .bolum:not(.beyaz):not(.tabela):not(.degerlendirme):not(.mt){background-i
 .ikili-dugmeler{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 #ana-sss .sss{max-width:860px}
 @media (max-width:900px){.farklar3{grid-template-columns:1fr;gap:36px}.farklar3 img{aspect-ratio:16/9}.ikili{grid-template-columns:1fr}}
+/* Uygulama sayfası: kademe notu */
+.uyg-not{margin-top:18px;font-size:15px;color:rgba(255,255,255,.88);max-width:46ch}
