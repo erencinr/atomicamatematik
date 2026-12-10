@@ -760,3 +760,65 @@ main > .bolum:not(.beyaz):not(.tabela):not(.degerlendirme):not(.mt){background-i
 .slayt-1 .yerler li{padding:9px 16px}
 .slayt-1 .atolye-ac{margin-top:22px;padding-top:16px}
 .slayt-1 .atolye-ac .dugme{padding:12px 22px}
+/* Üst bant: WhatsApp logosu gibi, yeşil yuvarlak içinde beyaz ikon */
+.ust-tel .tel-ikon{background:#25d366;color:#fff;border-radius:50%}
+.ust-tel .tel-ikon svg{width:24px;height:24px}
+/* Biz kimiz */
+.kurucu-satir{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;border-top:1px solid var(--cizgi);padding-top:18px}
+.kurucu-satir b{display:block;font-size:17px}
+.kurucu-satir span{font-size:14.5px;color:var(--yazi-ikincil)}
+/* Hakkımızda: kurucular */
+.kurucular{grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 28px}
+.kurucular .gorev{display:block;color:var(--mor);font-weight:600;font-size:14.5px;margin-bottom:8px}
+.kurucular p{margin:0;font-size:15px;line-height:1.55}
+/* Alt bilgi: iletişim sütunu */
+@media (min-width:901px){.alt-bilgi .ic{grid-template-columns:1.2fr repeat(4,1fr)}}
+.alt-bilgi .sosyal{margin-top:16px;display:flex;flex-wrap:wrap;gap:6px 14px}
+.alt-bilgi .sosyal a{color:#fff;font-weight:600}
+@media (max-width:900px){.kurucu-satir{grid-template-columns:1fr;gap:10px}.kurucular{grid-template-columns:1fr}}
+.alt-bilgi .nw{white-space:nowrap}
+.kurucu-satir li{padding:0;margin:0}
+@media (max-width:900px){.alt-bilgi .alt-ilet{grid-column:1 / -1}}
+/* Mağaza düğmeleri */
+.magaza{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.magaza-dugme{display:inline-flex;flex-direction:column;justify-content:center;min-width:150px;padding:8px 18px;border-radius:12px;background:#0d0f1f;color:#fff;font-weight:700;font-size:17px;line-height:1.15;text-decoration:none;border:1px solid rgba(255,255,255,.35)}
+.magaza-dugme .kucuk{font-size:11.5px;font-weight:500;opacity:.8}
+.magaza-dugme:hover{background:#000;border-color:#fff}
+/* En üst iletişim şeridi */
+.iletisim-serit{background:var(--lacivert-derin);color:#fff;font-size:14.5px;position:relative;z-index:21}
+.iletisim-serit .ic{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:42px}
+.iletisim-serit ul{list-style:none;margin:0;padding:0;display:flex;align-items:center}
+.iletisim-serit .is-sol{gap:28px}
+.iletisim-serit .is-sag{gap:18px}
+.iletisim-serit a{display:inline-flex;align-items:center;gap:8px;color:rgba(255,255,255,.9);text-decoration:none;white-space:nowrap}
+.iletisim-serit a:hover{color:#fff}
+.iletisim-serit .is-sol li:nth-child(2) svg{color:#25d366}
+@media (max-width:700px){.iletisim-serit .is-sol{gap:16px}.iletisim-serit .is-sol li:nth-child(n+2) span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.iletisim-serit .is-sag{gap:14px}}
+@media (min-width:1560px){.iletisim-serit .ic{max-width:calc(var(--en) + 120px)}}
+/* Uygulama sayfası: dört renkli özellik kartı */
+.ozellik4{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.ozellik4 li{border-radius:22px;padding:28px 26px 32px;color:#fff;display:flex;flex-direction:column;gap:14px}
+.ozellik4 li:nth-child(1){background:linear-gradient(160deg,#0596c9,#0aa9dc)}
+.ozellik4 li:nth-child(2){background:linear-gradient(160deg,#2f9fc7,#0d93b9)}
+.ozellik4 li:nth-child(3){background:linear-gradient(160deg,#6a3fb0,#7c52c4)}
+.ozellik4 li:nth-child(4){background:linear-gradient(160deg,#0a1a7a,#0a1042)}
+.ozellik4 .oz-no{font-weight:700;font-size:15px;opacity:.75;letter-spacing:.04em}
+.ozellik4 .oz-ikon{width:56px;height:56px;border-radius:14px;background:rgba(255,255,255,.2);display:grid;place-items:center}
+.ozellik4 h3{font-size:21px;line-height:1.2;color:#fff}
+.ozellik4 p{margin:0;color:rgba(255,255,255,.9);font-size:15.5px;line-height:1.55}
+/* oyun kartları */
+.oyun6{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.oyun6 li{background:#fff;border-radius:16px;padding:22px 24px;box-shadow:0 14px 30px -24px rgba(10,16,66,.5)}
+.oyun6 .oyun-tur{display:inline-block;font-size:13px;font-weight:700;color:var(--mor);background:rgba(124,92,242,.1);border-radius:999px;padding:4px 10px;margin-bottom:10px}
+.oyun6 h3{font-size:19px}
+.oyun6 p{margin:6px 0 0;color:var(--yazi-ikincil);font-size:15px}
+.adimlar.bes{grid-template-columns:repeat(5,minmax(0,1fr))}
+.yaklasim{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.yaklasim li{background:var(--zemin);border:1px solid var(--cizgi);border-radius:999px;padding:8px 16px;font-weight:600;font-size:15px}
+.ust-hiza{align-items:start}
+.dugme-cizgi-koyu{background:transparent;color:var(--lacivert);box-shadow:inset 0 0 0 2px var(--lacivert)}
+.dugme-cizgi-koyu:hover{background:var(--lacivert);color:#fff}
+@media (max-width:1080px){.ozellik4{grid-template-columns:repeat(2,minmax(0,1fr))}.adimlar.bes{grid-template-columns:repeat(2,minmax(0,1fr))}.oyun6{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.ozellik4,.oyun6,.adimlar.bes{grid-template-columns:1fr}}
+/* Yan yana sütunlarda satırlar alt alta: başlık üstte, metin altta */
+.yan-yana .satirlar li:not(:has(> a)){grid-template-columns:1fr;gap:4px;padding:16px 0}
