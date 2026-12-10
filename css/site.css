@@ -822,3 +822,6 @@ main > .bolum:not(.beyaz):not(.tabela):not(.degerlendirme):not(.mt){background-i
 @media (max-width:640px){.ozellik4,.oyun6,.adimlar.bes{grid-template-columns:1fr}}
 /* Yan yana sütunlarda satırlar alt alta: başlık üstte, metin altta */
 .yan-yana .satirlar li:not(:has(> a)){grid-template-columns:1fr;gap:4px;padding:16px 0}
+/* Bölümler arası boşluk: daha sıkı */
+.bolum{padding:clamp(44px,5.5vw,72px) 0}
+#programlar{padding-top:clamp(32px,3.5vw,48px)}
