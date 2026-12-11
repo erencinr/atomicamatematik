@@ -825,3 +825,82 @@ main > .bolum:not(.beyaz):not(.tabela):not(.degerlendirme):not(.mt){background-i
 /* Bölümler arası boşluk: daha sıkı */
 .bolum{padding:clamp(44px,5.5vw,72px) 0}
 #programlar{padding-top:clamp(32px,3.5vw,48px)}
+/* Grup ya da birebir karşılaştırma tablosu */
+.karsilastir-kap{overflow-x:auto;margin-top:32px}
+.karsilastir{width:100%;min-width:640px;border-collapse:collapse;font-size:17px}
+.karsilastir thead th{text-align:left;vertical-align:bottom;padding:0 20px 14px;border-bottom:2px solid var(--lacivert);font-size:21px;font-weight:700;line-height:1.2}
+.karsilastir thead th span{display:block;margin-top:4px;font-size:14.5px;font-weight:500;color:var(--yazi-ikincil)}
+.karsilastir thead td{border-bottom:2px solid var(--lacivert)}
+.karsilastir tbody th{text-align:left;vertical-align:top;font-weight:600;padding:16px 20px 16px 0;width:24%}
+.karsilastir td{vertical-align:top;padding:16px 20px;color:var(--yazi-ikincil)}
+.karsilastir tbody tr{border-bottom:1px solid var(--cizgi)}
+.karsilastir thead th:last-child,.karsilastir tbody td:last-child{background:#f5f2ff}
+.karsilastir-not{margin-top:20px;color:var(--yazi-ikincil)}
+/* Programlar: ikinci sıra yatay kartlar */
+.programlar-ek{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:24px}
+.programlar-ek .program{display:grid;grid-template-columns:2fr 3fr;grid-column:auto}
+.programlar-ek .program > img{height:100%;aspect-ratio:auto}
+@media (max-width:1080px){.programlar-ek{grid-template-columns:1fr}}
+@media (max-width:640px){.programlar-ek .program{display:flex}.programlar-ek .program > img{height:auto;aspect-ratio:16/10}}
+@media (max-width:640px){
+  .karsilastir{min-width:0}
+  .karsilastir thead{display:none}
+  .karsilastir tr{display:block;padding:14px 0}
+  .karsilastir tbody th,.karsilastir td{display:block;width:auto;padding:0}
+  .karsilastir tbody th{margin-bottom:8px}
+  .karsilastir td{padding:8px 12px;border-radius:8px}
+  .karsilastir td::before{content:attr(data-etiket);display:block;font-size:13.5px;font-weight:600;color:var(--lacivert)}
+}
+/* Veli paneli örneği */
+.panel-duzen{align-items:center}
+.panel-duzen ul{margin-top:18px}
+.panel-not{margin-top:14px;color:var(--yazi-ikincil)}
+.panel-ornek{margin:0;background:#fff;border:1px solid var(--cizgi);border-radius:16px;box-shadow:0 18px 40px -24px rgba(15,23,87,.35);overflow:hidden;font-size:15px}
+.po-ust{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;background:var(--lacivert);color:#fff}
+.po-ust b{font-weight:700;font-size:16px}
+.po-etiket{font-size:12.5px;font-weight:600;background:rgba(255,255,255,.16);padding:3px 10px;border-radius:999px}
+.po-paket{display:flex;align-items:center;gap:14px;padding:12px 20px;border-bottom:1px solid var(--cizgi);font-weight:600;color:var(--lacivert)}
+.po-cubuk{flex:1;height:8px;border-radius:999px;background:#ebe9f6;overflow:hidden}
+.po-cubuk i{display:block;height:100%;background:var(--mor);border-radius:999px}
+.po-ders{padding:16px 20px;border-bottom:1px solid var(--cizgi)}
+.po-ust-bilgi{margin:0;font-size:13px;font-weight:600;color:var(--yazi-ikincil)}
+.po-ders h3{margin:4px 0 12px;font-size:20px}
+.po-ders dl{margin:0;display:grid;gap:10px}
+.po-ders dl div{display:grid;grid-template-columns:110px 1fr;gap:12px}
+.po-ders dt{font-weight:600;color:var(--lacivert)}
+.po-ders dd{margin:0;color:var(--yazi-ikincil)}
+.po-harita{padding:14px 20px 16px}
+.po-harita ul{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.po-harita li{padding:5px 12px;border-radius:999px;font-weight:600;font-size:14px;border:1.5px solid transparent}
+.po-harita li.tamam,.po-lejant .tamam::before{background:#e3f6ef;color:#0c7a64}
+.po-harita li.calisiliyor,.po-lejant .calisiliyor::before{background:#fff3d6;color:#8a5a00}
+.po-harita li.sirada{background:#fff;border-color:var(--cizgi);color:var(--yazi-ikincil)}
+.po-lejant{display:flex;flex-wrap:wrap;gap:14px;margin:12px 0 0;font-size:13px;color:var(--yazi-ikincil)}
+.po-lejant span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.po-lejant .sirada::before{border:1.5px solid var(--cizgi);background:#fff}
+@media (max-width:640px){.po-ders dl div{grid-template-columns:1fr;gap:2px}}
+/* Ders paketleri */
+.paketler{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.paket{display:flex;flex-direction:column;border:1px solid var(--cizgi);border-radius:12px;padding:22px 22px 20px;background:#fff}
+.paket h3{font-size:22px;margin:0}
+.paket-alt{margin:4px 0 0;color:var(--yazi-ikincil)}
+.paket-fiyat{margin:16px 0 14px;font-size:26px;font-weight:700;color:var(--lacivert)}
+.paket ul{list-style:none;margin:0;padding:14px 0 0;border-top:1px solid var(--cizgi);display:grid;gap:8px;font-size:15.5px}
+.paket ul li{position:relative;padding-left:24px}
+.paket ul li::before{content:"";position:absolute;left:2px;top:6px;width:11px;height:6px;border-left:2.2px solid #12a588;border-bottom:2.2px solid #12a588;transform:rotate(-45deg)}
+.paket-bag{margin-top:auto;padding-top:14px;font-weight:600;color:var(--logo)}
+.paket-kurallar{margin-top:32px;padding:24px 26px;border-radius:12px;background:#f4f5fa}
+.paket-kurallar h3{font-size:20px;margin:0 0 14px}
+.paket-kurallar dl{margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 28px}
+.paket-kurallar dt{font-weight:600}
+.paket-kurallar dd{margin:2px 0 0;color:var(--yazi-ikincil)}
+@media (max-width:1080px){.paketler{grid-template-columns:repeat(2,minmax(0,1fr))}.paket-kurallar dl{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.paketler,.paket-kurallar dl{grid-template-columns:1fr}}
+.po-lejant .tamam::before{background:#12a588}
+.po-lejant .calisiliyor::before{background:#f5a400}
+/* Sabit WhatsApp düğmesi */
+.wa-sabit{position:fixed;right:20px;bottom:20px;z-index:29;display:inline-flex;align-items:center;gap:10px;padding:12px 20px 12px 14px;border-radius:999px;background:#25d366;color:#fff;font-weight:600;font-size:16px;text-decoration:none;box-shadow:0 14px 30px -12px rgba(10,16,66,.55);transition:transform .2s,opacity .2s,visibility .2s}
+.wa-sabit:hover{transform:translateY(-2px)}
+.davet:not([hidden]) ~ .wa-sabit{opacity:0;visibility:hidden}
+@media (max-width:700px){.wa-sabit{right:14px;bottom:14px;width:56px;height:56px;padding:0;justify-content:center}.wa-sabit span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.alt-bilgi{padding-bottom:72px}}
+@media (prefers-reduced-motion:reduce){.wa-sabit{transition:none}}
