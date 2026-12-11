@@ -904,3 +904,41 @@ main > .bolum:not(.beyaz):not(.tabela):not(.degerlendirme):not(.mt){background-i
 .davet:not([hidden]) ~ .wa-sabit{opacity:0;visibility:hidden}
 @media (max-width:700px){.wa-sabit{right:14px;bottom:14px;width:56px;height:56px;padding:0;justify-content:center}.wa-sabit span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.alt-bilgi{padding-bottom:72px}}
 @media (prefers-reduced-motion:reduce){.wa-sabit{transition:none}}
+.basit-form .onay-satir{display:flex;align-items:flex-start;gap:10px;font-weight:400;font-size:14.5px;color:var(--yazi-ikincil)}
+.basit-form .onay-satir input{width:18px;height:18px;padding:0;margin:2px 0 0;flex:none;accent-color:var(--mor)}
+.basit-form .onay-satir a{color:var(--logo);font-weight:600}
+/* Yasal metinler */
+.yasal-ust{grid-template-columns:1fr}
+.yasal-ust h1{font-size:clamp(30px,3.4vw,44px)}
+.yasal-ust .metin{max-width:70ch}
+.yasal-tarih{margin-top:14px;font-size:14.5px;color:rgba(255,255,255,.85)}
+.yasal-duzen{display:grid;grid-template-columns:260px minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:start}
+.yasal-gezinme{position:sticky;top:96px;font-size:15px}
+.yasal-gezinme p{font-weight:700;color:var(--yazi);margin:18px 0 6px}
+.yasal-gezinme p:first-child{margin-top:0}
+.yasal-gezinme ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.yasal-gezinme a{display:block;padding:6px 10px;border-radius:8px;color:var(--yazi-ikincil);text-decoration:none}
+.yasal-gezinme a:hover{background:#f5f2ff;color:var(--yazi)}
+.yasal-gezinme a[aria-current]{background:#f0ebff;color:var(--logo);font-weight:600}
+.yasal-metin{max-width:72ch;font-size:16.5px;line-height:1.7;color:var(--yazi)}
+.yasal-metin .lg-section{padding:22px 0;border-top:1px solid var(--cizgi);scroll-margin-top:96px}
+.yasal-metin .lg-section:first-of-type{border-top:0;padding-top:0}
+.yasal-metin h2{font-size:clamp(20px,1.8vw,23px);margin-bottom:10px;display:flex;gap:12px;align-items:baseline}
+.yasal-metin .lg-sec-num{font-size:14px;color:var(--mor);font-variant-numeric:tabular-nums}
+.yasal-metin p+p,.yasal-metin p+ul,.yasal-metin ul+p{margin-top:10px}
+.yasal-metin ul{padding-left:20px;display:grid;gap:6px}
+.yasal-metin a{color:var(--logo);font-weight:600;overflow-wrap:anywhere}
+.yasal-metin .lg-info-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 28px;margin-top:14px;background:#f8f7fc;border-radius:12px;padding:6px 20px}
+.yasal-metin .lg-info-row{display:grid;gap:2px;padding:10px 0;border-bottom:1px solid var(--cizgi)}
+.yasal-metin .lg-info-col .lg-info-row:last-child{border-bottom:0}
+.yasal-metin .lg-info-label{font-size:13.5px;color:var(--yazi-ikincil)}
+.yasal-metin .lg-info-value{font-weight:600;overflow-wrap:anywhere}
+.yasal-icindekiler{background:#f8f7fc;border-radius:12px;padding:14px 20px;margin-bottom:24px}
+.yasal-icindekiler summary{font-weight:700;cursor:pointer}
+.yasal-icindekiler ol{margin-top:10px;padding-left:22px;display:grid;gap:4px}
+.yasal-yardim{margin-top:28px;background:#f5f2ff;border-radius:12px;padding:18px 22px}
+.yasal-yardim h2{font-size:18px;margin-bottom:6px}
+.yasal-dizin h2{font-size:clamp(22px,2vw,26px);margin:36px 0 12px}
+.yasal-dizin h2:first-child{margin-top:0}
+@media (max-width:900px){.yasal-duzen{grid-template-columns:1fr}.yasal-gezinme{position:static;order:2;border-top:1px solid var(--cizgi);padding-top:24px}}
+@media (max-width:640px){.yasal-metin .lg-info-grid{grid-template-columns:1fr}}
