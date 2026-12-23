@@ -88,7 +88,7 @@
     vitrin.addEventListener('focusout', e => { if (!vitrin.contains(e.relatedTarget)) surdur(); });
     document.querySelectorAll('[data-slayt]').forEach(a => a.addEventListener('click', () => goster(+a.dataset.slayt)));
     // Başka sayfadaki "Atölye Bul" buraya #atolyeler ile gelir
-    const hashSlayt = () => { if (location.hash === '#atolyeler') { goster(1); vitrin.scrollIntoView(); } };
+    const hashSlayt = () => { if (location.hash === '#atolyeler') { goster(0); vitrin.scrollIntoView(); } };
     addEventListener('hashchange', hashSlayt);
     if (location.hash === '#atolyeler') hashSlayt(); else goster(0);
   }
@@ -108,7 +108,7 @@
       if (odakla) (adimlar[n].querySelector('input:checked') || adimlar[n].querySelector('input'))?.focus({ preventScroll: true });
     };
     const ilkBosAdim = () => {
-      const i = adimlar.findIndex(a => a.querySelector('input[type=radio]') && !a.querySelector('input:checked'));
+      const i = adimlar.findIndex((a, k) => k < adimlar.length - 1 && !a.querySelector('input:checked'));
       return i < 0 ? adimlar.length - 1 : i;
     };
     const ilerle = girdi => {
@@ -117,7 +117,24 @@
     };
     // Okla seçenekler arasında dolaşırken geçmesin; tıklama, boşluk ya da Enter ilerletir
     let okla = false;
+    // Çoklu seçimli adımlar: "Devam" ile geçilir; "Emin değilim" tek başına kalır
+    const devamYenile = a => { const d = a.querySelector('.devam'); if (d) d.disabled = !a.querySelector('input:checked'); };
+    form.querySelectorAll('.devam').forEach(d => d.addEventListener('click', () => ilerle(d)));
+    form.addEventListener('change', e => {
+      if (e.target.type !== 'checkbox' || !e.target.closest('.secenekler')) return;
+      const a = e.target.closest('.adim');
+      if (e.target.checked) a.querySelectorAll('input:checked').forEach(g => {
+        if (g !== e.target && (e.target.hasAttribute('data-tek') || g.hasAttribute('data-tek'))) g.checked = false;
+      });
+      devamYenile(a);
+    });
     form.addEventListener('keydown', e => {
+      if (e.key === 'Enter' && e.target.type === 'checkbox') {
+        e.preventDefault();
+        const a = e.target.closest('.adim');
+        if (a.querySelector('.devam') && a.querySelector('input:checked')) ilerle(e.target);
+        return;
+      }
       if (e.target.type !== 'radio') return;
       okla = e.key.startsWith('Arrow');
       if (e.key === 'Enter') { e.preventDefault(); e.target.checked = true; ilerle(e.target); }
@@ -160,6 +177,31 @@
       form.querySelector(`input[name="nerede"][value="${a.dataset.sinavYer}"]`).checked = true;
       form.dispatchEvent(new Event('tazele'));
     }));
+  }
+
+  // "Nerede açılmasını istiyorsun?": bilgiler WhatsApp mesajına yazılır, siteye kaydedilmez
+  const yerForm = $('yer-form');
+  if (yerForm) {
+    yerForm.addEventListener('submit', e => {
+      e.preventDefault();
+      let ilk = null;
+      yerForm.querySelectorAll('.alan input').forEach(g => {
+        const bos = g.value.trim() === '';
+        g.closest('.alan').classList.toggle('hatali', bos);
+        g.setAttribute('aria-invalid', bos);
+        if (bos && !ilk) ilk = g;
+      });
+      if (ilk) { ilk.focus(); return; }
+      const al = ad => yerForm.elements[ad].value.trim();
+      const satirlar = ['Merhaba, bulunduğum yerde bir Matematik Atölyesi açılmasını istiyorum.', '', 'Yer: ' + al('yer'), 'Ad soyad: ' + al('ad'), 'Ben: ' + al('kim')];
+      if (al('sinif')) satirlar.push('Çocuğumun sınıfı: ' + al('sinif'));
+      const adres = 'https://wa.me/905447121524?text=' + encodeURIComponent(satirlar.join('\n'));
+      $('yer-wa').href = adres;
+      window.open(adres, '_blank', 'noopener');
+      yerForm.classList.add('gonderildi');
+    });
+    yerForm.querySelectorAll('.alan input').forEach(g => g.addEventListener('input', () => g.closest('.alan').classList.remove('hatali')));
+    $('yer-geri').addEventListener('click', () => yerForm.classList.remove('gonderildi'));
   }
 
   // Üç yol: üçgen ve liste birbirini vurgular
