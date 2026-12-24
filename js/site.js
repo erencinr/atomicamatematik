@@ -3,6 +3,12 @@
   const $ = id => document.getElementById(id);
   const azHareket = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  // Form bilgilerini WhatsApp mesajı olarak açar; bağlantı, pencere açılmazsa elle basmak için
+  const whatsappAc = (baglanti, satirlar) => {
+    baglanti.href = 'https://wa.me/905447121524?text=' + encodeURIComponent(satirlar.join('\n'));
+    window.open(baglanti.href, '_blank', 'noopener');
+  };
+
   // Üst menü: açılır kutular ve telefon menüsü
   const ust = $('ust'), ac = $('menu-ac');
   if (ust && ac) {
@@ -157,13 +163,22 @@
       const onay = $('f-onay');
       $('f-onay-kutu').classList.toggle('hatali', !onay.checked);
       if (!onay.checked && !ilk) ilk = onay;
+      if (ilkBosAdim() < adimlar.length - 1) { adimGoster(ilkBosAdim()); return; }
       if (ilk) { ilk.focus(); return; }
       $('basari-metin').textContent = form.nerede.value === 'atolyede'
-        ? 'Sizi arayıp size en yakın atölyede sınav günü ayarlayacağız. Sınavdan sonra bir matematik öğretmenimiz sonucu sizinle konuşacak.'
-        : 'Sınav bağlantısı telefonunuza gelecek. Kısa rapordan sonra bir matematik öğretmenimiz sizi arayacak.';
+        ? 'Mesajınız gelince sizi arayıp size en yakın atölyede sınav günü ayarlayacağız. Sınavdan sonra bir matematik öğretmenimiz sonucu sizinle konuşacak.'
+        : 'Mesajınız gelince sınav bağlantısını göndereceğiz. Kısa rapordan sonra bir matematik öğretmenimiz sizi arayacak.';
+      const secilen = ad => [...form.querySelectorAll(`input[name="${ad}"]:checked`)].map(g => g.value).join(', ');
+      whatsappAc($('deg-wa'), [
+        'Merhaba, ücretsiz seviye tespit sınavına kaydolmak istiyorum.', '',
+        'Sınıf: ' + secilen('sinif'), 'Zorlandığı konular: ' + secilen('konu'), 'Beklentimiz: ' + secilen('hedef'),
+        'Sınav yeri: ' + (form.nerede.value === 'atolyede' ? 'Atölyede' : 'Evden, çevrimiçi'),
+        'Veli: ' + form.veli.value.trim(), 'Telefon: ' + form.telefon.value.trim(), 'İl ve ilçe: ' + form.yer.value.trim(),
+      ]);
       form.classList.add('gonderildi');
     });
     form.querySelectorAll('.alan input').forEach(g => g.addEventListener('input', () => g.closest('.alan').classList.remove('hatali')));
+    $('deg-duzelt').addEventListener('click', () => { form.classList.remove('gonderildi'); adimGoster(ilkBosAdim()); });
     adimGoster(0, false);
 
     // Sayfadaki düğmeler formu önceden doldurur (sınıf, sınavın yeri)
@@ -195,9 +210,7 @@
       const al = ad => yerForm.elements[ad].value.trim();
       const satirlar = ['Merhaba, bulunduğum yerde bir Matematik Atölyesi açılmasını istiyorum.', '', 'Yer: ' + al('yer'), 'Ad soyad: ' + al('ad'), 'Ben: ' + al('kim')];
       if (al('sinif')) satirlar.push('Çocuğumun sınıfı: ' + al('sinif'));
-      const adres = 'https://wa.me/905447121524?text=' + encodeURIComponent(satirlar.join('\n'));
-      $('yer-wa').href = adres;
-      window.open(adres, '_blank', 'noopener');
+      whatsappAc($('yer-wa'), satirlar);
       yerForm.classList.add('gonderildi');
     });
     yerForm.querySelectorAll('.alan input').forEach(g => g.addEventListener('input', () => g.closest('.alan').classList.remove('hatali')));
