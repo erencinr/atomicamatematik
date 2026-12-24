@@ -78,7 +78,10 @@
     const slaytlar = [...vitrin.querySelectorAll('.slayt')];
     const SURE = 8000; let simdiki = 0, zamanlayici = null, kalan = SURE, basla = 0;
     vitrin.style.setProperty('--sure', SURE + 'ms');
+    const videolar = [...vitrin.querySelectorAll('.slayt-video video')];
+    const oynuyor = () => videolar.some(v => !v.paused && !v.ended);
     const goster = (i, yon = 1) => {
+      videolar.forEach(v => v.pause());
       simdiki = (i + slaytlar.length) % slaytlar.length;
       vitrin.dataset.renk = simdiki;
       slaytlar.forEach((s, k) => {
@@ -101,17 +104,17 @@
       zamanlayici = setTimeout(() => goster(simdiki + 1), kalan);
     };
     const durdur = () => { if (vitrin.classList.contains('durdu')) return; vitrin.classList.add('durdu'); clearTimeout(zamanlayici); kalan = Math.max(600, kalan - (performance.now() - basla)); };
-    const surdur = () => { vitrin.classList.remove('durdu'); zamanla(); };
+    const surdur = () => { if (oynuyor()) return; vitrin.classList.remove('durdu'); zamanla(); };
     $('ok-sol').addEventListener('click', () => goster(simdiki - 1, -1));
     $('ok-sag').addEventListener('click', () => goster(simdiki + 1, 1));
     noktalar.forEach((n, k) => n.addEventListener('click', () => goster(k, k < simdiki ? -1 : 1)));
     vitrin.addEventListener('keydown', e => {
-      if (e.target.matches('input')) return;
+      if (e.target.matches('input,video')) return;
       if (e.key === 'ArrowRight') goster(simdiki + 1, 1);
       if (e.key === 'ArrowLeft') goster(simdiki - 1, -1);
     });
     let dokunX = null;
-    vitrin.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') dokunX = e.clientX; });
+    vitrin.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' && !(e.target.matches('video') && e.target.controls)) dokunX = e.clientX; });
     vitrin.addEventListener('pointerup', e => {
       if (dokunX === null) return;
       const fark = e.clientX - dokunX; dokunX = null;
@@ -121,6 +124,17 @@
     vitrin.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && !vitrin.contains(document.activeElement)) surdur(); });
     vitrin.addEventListener('focusin', durdur);
     vitrin.addEventListener('focusout', e => { if (!vitrin.contains(e.relatedTarget)) surdur(); });
+    // Slayttaki video: düğmeyle başlar, oynarken slider bekler
+    videolar.forEach(v => {
+      const kutu = v.closest('.slayt-video'), dugme = kutu.querySelector('.video-oynat');
+      v.controls = false; dugme.hidden = false;
+      const bas = () => { if (!v.controls) v.play().catch(() => { v.controls = true; dugme.hidden = true; }); };
+      dugme.addEventListener('click', bas);
+      v.addEventListener('click', bas);
+      v.addEventListener('play', () => { const odak = document.activeElement === dugme; v.controls = true; dugme.hidden = true; kutu.classList.add('oynuyor'); if (odak) v.focus(); durdur(); });
+      v.addEventListener('pause', () => { if (!vitrin.matches(':hover') && !vitrin.contains(document.activeElement)) surdur(); });
+      v.addEventListener('ended', () => { const odak = document.activeElement === v; v.controls = false; v.load(); dugme.hidden = false; kutu.classList.remove('oynuyor'); if (odak) dugme.focus(); });
+    });
     document.querySelectorAll('[data-slayt]').forEach(a => a.addEventListener('click', () => goster(+a.dataset.slayt)));
     // Başka sayfadaki "Atölye Bul" buraya #atolyeler ile gelir
     const hashSlayt = () => { if (location.hash === '#atolyeler') { goster(0); vitrin.scrollIntoView(); } };

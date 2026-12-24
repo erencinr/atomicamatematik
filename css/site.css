@@ -972,3 +972,14 @@ body:has(.form:focus-within, .basit-form:focus-within, form.gonderildi) #davet{d
 /* Robotlar için tuzak alan: insan görmez */
 input.tuzak{position:absolute!important;left:-9999px;width:1px!important;height:1px!important;padding:0!important;opacity:0}
 [data-panel][hidden]{display:none!important}
+
+/* Slaytta video: dikey çekim kare gösterilir, çerçeve logodaki gibi solda mor, sağda mavi, altta amber */
+.gorsel.slayt-video{--cizgi-en:12px;justify-self:center;width:auto;max-width:none;padding:var(--cizgi-en) var(--cizgi-en) 0;border:5px solid #fff;border-radius:28px;background:linear-gradient(90deg,var(--mor) calc(50% - 2px),#fff calc(50% - 2px) calc(50% + 2px),var(--mavi) calc(50% + 2px));box-shadow:0 34px 60px -28px rgba(0,0,0,.65)}
+.slayt-video video{display:block;width:clamp(320px,calc(100vh - 340px),410px);height:auto;aspect-ratio:1;object-fit:cover;object-position:50% 44%;background:#1c1c22;border:4px solid #fff;border-bottom:0;border-radius:14px 14px 0 0;cursor:pointer}
+.slayt-video .amblem{position:absolute;left:50%;top:-29px;width:54px;height:54px;max-height:none;aspect-ratio:1;object-fit:contain;transform:translateX(-50%);padding:8px;box-sizing:border-box;background:#fff;border-radius:50%;box-shadow:0 8px 18px -8px rgba(0,0,0,.5)}
+.slayt-video .isim{margin:0 calc(-1 * var(--cizgi-en));padding:11px 14px 13px;border-top:4px solid #fff;border-radius:0 0 22px 22px;background:var(--amber);color:var(--lacivert);text-align:center;font-size:15px;font-weight:500;line-height:1.3}
+.slayt-video .isim b{display:block;font-size:20px;font-weight:700}
+.slayt-video .video-oynat{position:absolute;left:50%;top:70%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:10px;white-space:nowrap;border:0;border-radius:999px;padding:13px 21px;background:#fff;color:var(--mor);font:600 17px Rubik,sans-serif;cursor:pointer;box-shadow:0 14px 30px -10px rgba(0,0,0,.6)}
+.slayt-video .video-oynat[hidden]{display:none}
+.slayt-video .video-oynat:hover{background:#f1ecfb}
+@media (max-width:900px){.gorsel.slayt-video{margin-top:22px!important}.slayt-video video{width:min(400px,calc(100vw - 2 * var(--kenar) - 34px))}}
