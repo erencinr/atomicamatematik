@@ -961,4 +961,14 @@ main > .bolum:not(.beyaz):not(.tabela):not(.degerlendirme):not(.mt){background-i
 .form .devam:disabled{opacity:.45;cursor:not-allowed}
 
 /* Form doldurulurken veli grubu penceresi düğmelerin üstünü kapatmasın */
-body:has(.form:focus-within) #davet{display:none}
+body:has(.form:focus-within, .basit-form:focus-within, form.gonderildi) #davet{display:none}
+
+/* Kısa formlar: WhatsApp'ta mesaj hazır kutusu */
+.basit-form .tamam p{margin:8px 0 0}
+.basit-form .tamam a{color:inherit;font-weight:600;text-decoration:underline}
+.basit-form .tamam:focus{outline:none}
+.basit-duzelt{margin-top:12px;padding:6px 0;border:0;background:none;color:inherit;font:inherit;font-weight:600;cursor:pointer}
+
+/* Robotlar için tuzak alan: insan görmez */
+input.tuzak{position:absolute!important;left:-9999px;width:1px!important;height:1px!important;padding:0!important;opacity:0}
+[data-panel][hidden]{display:none!important}

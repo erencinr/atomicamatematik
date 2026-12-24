@@ -9,6 +9,35 @@
     window.open(baglanti.href, '_blank', 'noopener');
   };
 
+  // Formlar Google E-Tablo'ya gider (google-script/KURULUM.md). Script'in /exec ile biten adresi buraya yazılır;
+  // adres boşken ya da yanıt gelmezse aynı bilgiler WhatsApp mesajı olarak açılır.
+  const KAYIT_ADRESI = 'https://script.google.com/macros/s/AKfycbwYZQu8Meyc6b_0oLPTiIZL0-a7zO-HsA6P4QLkE-6pCgKwd-NHE3p0imFWQaH4EkYV/exec';
+  // data-panel: bilgi tabloya kaydolunca görünecek yazı (boşsa öğe gizlenir); kendi yazısı WhatsApp içindir
+  const metinler = (kok, kayitli) => kok.querySelectorAll('[data-panel]').forEach(o => {
+    if (!o.dataset.panel) { o.hidden = kayitli; return; }
+    o.dataset.whatsapp ??= o.textContent;
+    o.textContent = kayitli ? o.dataset.panel : o.dataset.whatsapp;
+  });
+  if (KAYIT_ADRESI) metinler(document, true);
+  // Bilgi tabloya kaydolduysa true, WhatsApp açıldıysa false döner
+  const gonder = async (form, veri, baglanti, satirlar) => {
+    if (KAYIT_ADRESI) {
+      const dugme = form.querySelector('[type=submit]');
+      dugme.disabled = true; dugme.textContent = 'Gönderiliyor...';
+      try {
+        const y = await fetch(KAYIT_ADRESI, {
+          // Google Script yalnız düz metin gövdeyi ön kontrolsüz kabul eder; içerik yine JSON
+          method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, signal: AbortSignal.timeout(20000),
+          body: JSON.stringify({ ...veri, web: form.elements.web.value, izin: true }),
+        });
+        if (y.ok && (await y.json()).tamam) { metinler(form, true); return true; }
+      } catch {} finally { dugme.disabled = false; }
+      metinler(form, false);
+    }
+    whatsappAc(baglanti, satirlar);
+    return false;
+  };
+
   // Üst menü: açılır kutular ve telefon menüsü
   const ust = $('ust'), ac = $('menu-ac');
   if (ust && ac) {
@@ -149,7 +178,7 @@
     form.addEventListener('change', e => { if (e.target.type === 'radio' && !okla) ilerle(e.target); });
     geriDugme.addEventListener('click', () => adimGoster(adim - 1));
     form.addEventListener('tazele', () => adimGoster(ilkBosAdim(), false));
-    form.addEventListener('submit', e => {
+    form.addEventListener('submit', async e => {
       e.preventDefault();
       let ilk = null;
       adimlar[adimlar.length - 1].querySelectorAll('.alan').forEach(a => {
@@ -165,16 +194,21 @@
       if (!onay.checked && !ilk) ilk = onay;
       if (ilkBosAdim() < adimlar.length - 1) { adimGoster(ilkBosAdim()); return; }
       if (ilk) { ilk.focus(); return; }
-      $('basari-metin').textContent = form.nerede.value === 'atolyede'
-        ? 'Mesajınız gelince sizi arayıp size en yakın atölyede sınav günü ayarlayacağız. Sınavdan sonra bir matematik öğretmenimiz sonucu sizinle konuşacak.'
-        : 'Mesajınız gelince sınav bağlantısını göndereceğiz. Kısa rapordan sonra bir matematik öğretmenimiz sizi arayacak.';
       const secilen = ad => [...form.querySelectorAll(`input[name="${ad}"]:checked`)].map(g => g.value).join(', ');
-      whatsappAc($('deg-wa'), [
+      const atolyede = form.nerede.value === 'atolyede';
+      const kayitli = await gonder(form, {
+        kaynak: 'sinav_formu', ad: form.veli.value, telefon: form.telefon.value, yer: form.yer.value, sinif: parseInt(secilen('sinif'), 10),
+        zorlanilan: secilen('konu'), beklenti: secilen('hedef'), sinav_yeri: atolyede ? 'Atölyede' : 'Evden, çevrimiçi',
+      }, $('deg-wa'), [
         'Merhaba, ücretsiz seviye tespit sınavına kaydolmak istiyorum.', '',
         'Sınıf: ' + secilen('sinif'), 'Zorlandığı konular: ' + secilen('konu'), 'Beklentimiz: ' + secilen('hedef'),
-        'Sınav yeri: ' + (form.nerede.value === 'atolyede' ? 'Atölyede' : 'Evden, çevrimiçi'),
+        'Sınav yeri: ' + (atolyede ? 'Atölyede' : 'Evden, çevrimiçi'),
         'Veli: ' + form.veli.value.trim(), 'Telefon: ' + form.telefon.value.trim(), 'İl ve ilçe: ' + form.yer.value.trim(),
       ]);
+      const once = kayitli ? 'S' : 'Mesajınız gelince s';
+      $('basari-metin').textContent = once + (atolyede
+        ? 'izi arayıp size en yakın atölyede sınav günü ayarlayacağız. Sınavdan sonra bir matematik öğretmenimiz sonucu sizinle konuşacak.'
+        : 'ınav bağlantısını göndereceğiz. Kısa rapordan sonra bir matematik öğretmenimiz sizi arayacak.');
       form.classList.add('gonderildi');
     });
     form.querySelectorAll('.alan input').forEach(g => g.addEventListener('input', () => g.closest('.alan').classList.remove('hatali')));
@@ -194,23 +228,30 @@
     }));
   }
 
-  // "Nerede açılmasını istiyorsun?": bilgiler WhatsApp mesajına yazılır, siteye kaydedilmez
+  // "Nerede açılmasını istiyorsun?": istenen ilçeler tabloda sayılır
   const yerForm = $('yer-form');
   if (yerForm) {
-    yerForm.addEventListener('submit', e => {
+    yerForm.addEventListener('submit', async e => {
       e.preventDefault();
       let ilk = null;
       yerForm.querySelectorAll('.alan input').forEach(g => {
-        const bos = g.value.trim() === '';
-        g.closest('.alan').classList.toggle('hatali', bos);
-        g.setAttribute('aria-invalid', bos);
-        if (bos && !ilk) ilk = g;
+        const v = g.value.trim();
+        const hatali = v === '' ? g.required : g.type === 'tel' && v.replace(/\D/g, '').length < 10;
+        g.closest('.alan').classList.toggle('hatali', hatali);
+        g.setAttribute('aria-invalid', hatali);
+        if (hatali && !ilk) ilk = g;
       });
+      const onay = $('y-onay');
+      $('y-onay-kutu').classList.toggle('hatali', !onay.checked);
+      if (!onay.checked && !ilk) ilk = onay;
       if (ilk) { ilk.focus(); return; }
       const al = ad => yerForm.elements[ad].value.trim();
       const satirlar = ['Merhaba, bulunduğum yerde bir Matematik Atölyesi açılmasını istiyorum.', '', 'Yer: ' + al('yer'), 'Ad soyad: ' + al('ad'), 'Ben: ' + al('kim')];
       if (al('sinif')) satirlar.push('Çocuğumun sınıfı: ' + al('sinif'));
-      whatsappAc($('yer-wa'), satirlar);
+      if (al('telefon')) satirlar.push('Telefon: ' + al('telefon'));
+      await gonder(yerForm, {
+        kaynak: 'yer_istegi', yer: al('yer'), ad: al('ad'), telefon: al('telefon'), kim: al('kim'), sinif: parseInt(al('sinif'), 10) || null,
+      }, $('yer-wa'), satirlar);
       yerForm.classList.add('gonderildi');
     });
     yerForm.querySelectorAll('.alan input').forEach(g => g.addEventListener('input', () => g.closest('.alan').classList.remove('hatali')));
@@ -285,10 +326,28 @@
     }));
   });
 
-  // Basit formlar (iletişim, okul başvurusu): taslakta gönderilmez, teşekkür gösterilir
-  document.querySelectorAll('.basit-form').forEach(f => f.addEventListener('submit', e => {
+  // Basit formlar (iletişim, öğretmen eğitimi, atölye açma)
+  document.querySelectorAll('.basit-form').forEach(f => f.addEventListener('submit', async e => {
     e.preventDefault();
+    f.elements.telefon.setCustomValidity(f.elements.telefon.value.replace(/\D/g, '').length < 10 ? 'Telefon numarasını eksiksiz yazın.' : '');
     if (!f.reportValidity()) return;
+    // Mesaj satırları alanların kendi etiketlerinden kurulur; boş bırakılanlar yazılmaz
+    const satirlar = [...f.querySelectorAll('label:not(.onay-satir)')].flatMap(l => {
+      const deger = l.querySelector('input, select, textarea').value.trim();
+      const etiket = l.firstChild.textContent.trim();
+      const ad = { 'Adınız soyadınız': 'Ad soyad', 'Mesajınız': 'Mesaj', 'Göreviniz': 'Görev', 'Kurum adı (varsa)': 'Kurum' }[etiket] || etiket;
+      return deger ? [ad + (ad.endsWith('?') ? ' ' : ': ') + deger] : [];
+    });
+    const veri = { kaynak: f.dataset.kaynak };
+    new FormData(f).forEach((v, ad) => { if (ad !== 'web') veri[ad] = v; });
+    await gonder(f, veri, f.querySelector('.basit-wa'), [f.dataset.selam, '', ...satirlar]);
     f.classList.add('gonderildi');
+    f.querySelector('.tamam').focus();
+  }));
+  document.querySelectorAll('.basit-form [name=telefon]').forEach(g => g.addEventListener('input', () => g.setCustomValidity('')));
+  document.querySelectorAll('.basit-duzelt').forEach(d => d.addEventListener('click', () => {
+    const f = d.closest('form');
+    f.classList.remove('gonderildi');
+    f.querySelector('input').focus();
   }));
 })();
