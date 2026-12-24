@@ -93,6 +93,8 @@ p{margin:0;text-wrap:pretty}
   transition:--zemin1 1.1s ease,--zemin2 1.1s ease,--isik 1.1s ease}
 .vitrin[data-renk="0"]{--zemin1:#1f5fd0;--zemin2:#3fb5f5;--isik:#a8e8ff}
 .vitrin[data-renk="1"]{--zemin1:#0d7f84;--zemin2:#22c3a3;--isik:#9ff5df}
+#vitrin[data-renk="0"]{--zemin1:#0d7f84;--zemin2:#22c3a3;--isik:#9ff5df}
+#vitrin[data-renk="1"]{--zemin1:#1f5fd0;--zemin2:#3fb5f5;--isik:#a8e8ff}
 .vitrin[data-renk="2"]{--zemin1:#c4511c;--zemin2:#f5a020;--isik:#ffe08a}
 .vitrin[data-renk="3"]{--zemin1:#5b34c4;--zemin2:#a56af0;--isik:#e3a6ff}
 .vitrin[data-renk="4"]{--zemin1:#c4511c;--zemin2:#f5a020;--isik:#ffe08a}
