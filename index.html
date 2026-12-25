@@ -27,6 +27,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css?v=20261226du1">
+<link rel="stylesheet" href="css/urunler.css?v=10">
 </head>
 <body>
 
@@ -194,57 +195,68 @@
       <h2 id="prog-baslik">Ürünlerimiz</h2>
       <div class="ders-sinif"><p>3. sınıftan 8. sınıfa kadar</p><ul aria-label="Sınıflar"><li>3</li><li>4</li><li>5</li><li>6</li><li>7</li><li>8</li></ul></div>
     </div>
-    <div class="programlar besli">
-      <article class="program">
-        <img src="img/yol-elle-yz.webp" alt="İki öğrenci atölyede kesir şeritleri ve onluk bloklarla çalışıyor" width="900" height="675" loading="lazy">
-        <div class="program-ic">
-          <p class="program-yol"><span class="yol-isaret" style="background:var(--mor)"></span>Atölyede</p>
-          <h3>Grup dersi</h3>
-          <p class="program-ozet">Çocuğunuz arkadaşlarıyla, materyallerle çalışır.</p>
-          <ul class="program-liste"><li>Kesir şeritleri, onluk bloklar, geometri tahtası</li><li>Dersten sonra Atomica App ile pekiştirme</li></ul>
-          <div class="program-dugmeler"><a class="dugme dugme-cizgi" href="atolyede-ogrenme.html">Detaya bak</a><a class="dugme dugme-amber" href="#degerlendirme">Ücretsiz sınav</a></div>
-        </div>
-      </article>
-      <article class="program">
-        <img src="img/hero-sinav-yz.webp" alt="Öğretmen, çalışma kâğıdını çözen öğrencinin yanında oturuyor" width="1672" height="941" loading="lazy" style="object-position:85% center">
-        <div class="program-ic">
-          <p class="program-yol"><span class="yol-isaret" style="background:var(--mor)"></span>Kurs merkezinde</p>
-          <h3>Özel ders</h3>
-          <p class="program-ozet">Öğretmen yalnız çocuğunuzla çalışır.</p>
-          <ul class="program-liste"><li>Eksik kaldığı konudan başlar</li><li>Atölyenin materyalleri kullanılır</li></ul>
-          <div class="program-dugmeler"><a class="dugme dugme-cizgi" href="birebir-ozel-ders.html#atolyede">Detaya bak</a><a class="dugme dugme-amber" href="#degerlendirme">Ücretsiz sınav</a></div>
-        </div>
-      </article>
-      <article class="program">
-        <div class="program-gorsel-yok"><span>[Evde özel ders fotoğrafı]</span></div>
-        <div class="program-ic">
-          <p class="program-yol"><span class="yol-isaret" style="background:var(--mor)"></span>Evinizde</p>
-          <h3>Evde özel ders</h3>
-          <p class="program-ozet">Öğretmen evinize gelir.</p>
-          <ul class="program-liste"><li>Eksik kaldığı konudan başlar</li><li>Ders kendi masanızda yapılır</li></ul>
-          <div class="program-dugmeler"><a class="dugme dugme-cizgi" href="birebir-ozel-ders.html#evde">Detaya bak</a><a class="dugme dugme-amber" href="#degerlendirme">Ücretsiz sınav</a></div>
-        </div>
-      </article>
-      <article class="program">
-        <img src="img/ders-cevrimici.webp" alt="Dizüstü bilgisayarda canlı ders: matematik öğretmeni ve üç öğrenci" width="1000" height="625" loading="lazy">
-        <div class="program-ic">
-          <p class="program-yol"><span class="yol-isaret" style="background:var(--mavi)"></span>Evden, canlı</p>
-          <h3>Çevrimiçi atölye</h3>
-          <p class="program-ozet">Matematik öğretmeniyle canlı ders.</p>
-          <ul class="program-liste"><li>Grup dersi ya da özel ders</li><li>Türkiye'nin her yerinden katılım</li></ul>
-          <div class="program-dugmeler"><a class="dugme dugme-cizgi" href="cevrimici-atolye.html">Detaya bak</a><a class="dugme dugme-amber" href="#degerlendirme">Ücretsiz sınav</a></div>
-        </div>
-      </article>
-      <article class="program">
-        <img src="img/yol-yazarak-yz.webp" alt="Bir öğrenci defterine yazıyor" width="900" height="675" loading="lazy">
-        <div class="program-ic">
-          <p class="program-yol"><span class="yol-isaret" style="background:var(--amber)"></span>Yazılı öncesi</p>
-          <h3>Yazılıya hazırlık</h3>
-          <p class="program-ozet">5-8. sınıf yazılılarına, okulun konularına göre.</p>
-          <ul class="program-liste"><li>Kısa taramayla eksik konular bulunur</li><li>Deneme yazılısı ve öğretmen geri bildirimi</li></ul>
-          <div class="program-dugmeler"><a class="dugme dugme-cizgi" href="yaziliya-hazirlik.html">Detaya bak</a><a class="dugme dugme-amber" href="https://wa.me/905447121524">Bize yazın</a></div>
-        </div>
-      </article>
+    <div class="urun-cember" id="urun-cember">
+      <svg class="cember" viewBox="0 0 1000 1000" aria-hidden="true" focusable="false">
+        <g class="cember-centik"><path d="M984.0 500.0L958.0 500.0M981.3 550.6L967.4 549.1M973.4 600.6L959.7 597.7M960.3 649.6L947.0 645.2M942.2 696.9L929.4 691.2M919.2 742.0L896.6 729.0M891.6 784.5L880.2 776.3M859.7 823.9L849.3 814.5M823.9 859.7L814.5 849.3M784.5 891.6L776.3 880.2M742.0 919.2L729.0 896.6M696.9 942.2L691.2 929.4M649.6 960.3L645.2 947.0M600.6 973.4L597.7 959.7M550.6 981.3L549.1 967.4M500.0 984.0L500.0 958.0M449.4 981.3L450.9 967.4M399.4 973.4L402.3 959.7M350.4 960.3L354.8 947.0M303.1 942.2L308.8 929.4M258.0 919.2L271.0 896.6M215.5 891.6L223.7 880.2M176.1 859.7L185.5 849.3M140.3 823.9L150.7 814.5M108.4 784.5L119.8 776.3M80.8 742.0L103.4 729.0M57.8 696.9L70.6 691.2M39.7 649.6L53.0 645.2M26.6 600.6L40.3 597.7M18.7 550.6L32.6 549.1M16.0 500.0L42.0 500.0M18.7 449.4L32.6 450.9M26.6 399.4L40.3 402.3M39.7 350.4L53.0 354.8M57.8 303.1L70.6 308.8M80.8 258.0L103.4 271.0M108.4 215.5L119.8 223.7M140.3 176.1L150.7 185.5M176.1 140.3L185.5 150.7M215.5 108.4L223.7 119.8M258.0 80.8L271.0 103.4M303.1 57.8L308.8 70.6M350.4 39.7L354.8 53.0M399.4 26.6L402.3 40.3M449.4 18.7L450.9 32.6M500.0 16.0L500.0 42.0M550.6 18.7L549.1 32.6M600.6 26.6L597.7 40.3M649.6 39.7L645.2 53.0M696.9 57.8L691.2 70.6M742.0 80.8L729.0 103.4M784.5 108.4L776.3 119.8M823.9 140.3L814.5 150.7M859.7 176.1L849.3 185.5M891.6 215.5L880.2 223.7M919.2 258.0L896.6 271.0M942.2 303.1L929.4 308.8M960.3 350.4L947.0 354.8M973.4 399.4L959.7 402.3M981.3 449.4L967.4 450.9"/></g>
+        <g class="dilim dilim-1"><path class="dilim-yay" d="M217.8 97.0A492 492 0 0 1 782.2 97.0"/><path class="dilim-ip" d="M500.0 128.0L500.0 8.0"/></g>
+        <g class="dilim dilim-2"><path class="dilim-yay" d="M796.1 107.1A492 492 0 0 1 970.5 643.8"/><path class="dilim-ip" d="M853.8 385.0L967.9 348.0"/></g>
+        <g class="dilim dilim-3"><path class="dilim-yay" d="M965.2 660.2A492 492 0 0 1 508.6 991.9"/><path class="dilim-ip" d="M718.7 801.0L789.2 898.0"/></g>
+        <g class="dilim dilim-4"><path class="dilim-yay" d="M491.4 991.9A492 492 0 0 1 34.8 660.2"/><path class="dilim-ip" d="M281.3 801.0L210.8 898.0"/></g>
+        <g class="dilim dilim-5"><path class="dilim-yay" d="M29.5 643.8A492 492 0 0 1 203.9 107.1"/><path class="dilim-ip" d="M146.2 385.0L32.1 348.0"/></g>
+      </svg>
+      <img class="cember-orta" src="img/urunler-atolye.webp" alt="Öğretmen ve dört öğrenci atölyede aynı masada çalışıyor" width="900" height="900" loading="lazy">
+      <ol class="urunler">
+        <li class="urun urun-1">
+          <h3><button type="button" aria-expanded="false" aria-controls="urun-bilgi-1">Grup dersi</button></h3>
+          <div class="urun-gorsel"><img src="img/urun-grup.webp" alt="Öğretmen elindeki kartı masadaki öğrencilere gösteriyor, bir öğrenci gülümsüyor" width="1100" height="720" loading="lazy"></div>
+          <div class="urun-metin" id="urun-bilgi-1">
+            <p class="urun-yer">Atölyede</p>
+            <p class="urun-ozet">Çocuğunuz arkadaşlarıyla, materyallerle çalışır.</p>
+            <ul class="urun-liste"><li>Kesir şeritleri, onluk bloklar, geometri tahtası</li><li>Dersten sonra Atomica App ile pekiştirme</li></ul>
+            <div class="urun-dugmeler"><a class="dugme dugme-amber" href="#degerlendirme">Ücretsiz sınav</a></div>
+          </div>
+        </li>
+        <li class="urun urun-2">
+          <h3><button type="button" aria-expanded="false" aria-controls="urun-bilgi-2">Özel ders</button></h3>
+          <div class="urun-gorsel"><img src="img/urun-ozel.webp" alt="Öğretmen, çizim yapan bir öğrencinin yanına eğilmiş, birlikte kâğıda bakıyorlar" width="1100" height="671" loading="lazy"></div>
+          <div class="urun-metin" id="urun-bilgi-2">
+            <p class="urun-yer">Kurs merkezinde</p>
+            <p class="urun-ozet">Öğretmen yalnız çocuğunuzla çalışır.</p>
+            <ul class="urun-liste"><li>Eksik kaldığı konudan başlar</li><li>Atölyenin materyalleri kullanılır</li></ul>
+            <div class="urun-dugmeler"><a class="dugme dugme-amber" href="#degerlendirme">Ücretsiz sınav</a></div>
+          </div>
+        </li>
+        <li class="urun urun-3">
+          <h3><button type="button" aria-expanded="false" aria-controls="urun-bilgi-3">Evde özel ders</button></h3>
+          <div class="urun-gorsel"><img src="img/urun-evde.webp" alt="Masada bir öğrencinin elleri: cetvelle kâğıda çizim yapıyor" width="1100" height="729" loading="lazy"></div>
+          <div class="urun-metin" id="urun-bilgi-3">
+            <p class="urun-yer">Evinizde</p>
+            <p class="urun-ozet">Öğretmen evinize gelir.</p>
+            <ul class="urun-liste"><li>Eksik kaldığı konudan başlar</li><li>Ders kendi masanızda yapılır</li></ul>
+            <div class="urun-dugmeler"><a class="dugme dugme-amber" href="#degerlendirme">Ücretsiz sınav</a></div>
+          </div>
+        </li>
+        <li class="urun urun-4">
+          <h3><button type="button" aria-expanded="false" aria-controls="urun-bilgi-4">Çevrimiçi atölye</button></h3>
+          <div class="urun-gorsel"><span class="urun-bilgisayar"><img src="img/urun-kesir-daireleri.webp" alt="Bilgisayar ekranında kesir daireleri: iki tane 1/4, bir tane 1/2 ile aynı yeri kaplıyor" width="900" height="517" loading="lazy"></span></div>
+          <div class="urun-metin" id="urun-bilgi-4">
+            <p class="urun-yer">Evden, canlı</p>
+            <p class="urun-ozet">Matematik öğretmeniyle canlı ders.</p>
+            <ul class="urun-liste"><li>Grup dersi ya da özel ders</li><li>Türkiye'nin her yerinden katılım</li></ul>
+            <div class="urun-dugmeler"><a class="dugme dugme-amber" href="#degerlendirme">Ücretsiz sınav</a></div>
+          </div>
+        </li>
+        <li class="urun urun-5">
+          <h3><button type="button" aria-expanded="false" aria-controls="urun-bilgi-5">Yazılıya hazırlık</button></h3>
+          <div class="urun-gorsel"><img src="img/urun-yazili.webp" alt="İki öğrenci masada kâğıtlarına yazıyor" width="1100" height="867" loading="lazy"></div>
+          <div class="urun-metin" id="urun-bilgi-5">
+            <p class="urun-yer">Yazılı öncesi</p>
+            <p class="urun-ozet">5-8. sınıf yazılılarına, okulun konularına göre.</p>
+            <ul class="urun-liste"><li>Kısa taramayla eksik konular bulunur</li><li>Deneme yazılısı ve öğretmen geri bildirimi</li></ul>
+            <div class="urun-dugmeler"><a class="dugme dugme-amber" href="https://wa.me/905447121524">Bize yazın</a></div>
+          </div>
+        </li>
+      </ol>
     </div>
     <div class="kurum-cagri" id="ogretmenler">
       <div>
@@ -545,5 +557,6 @@
 <!-- /ORTAK:alt -->
 
 <script src="js/site.js?v=20261226du1" defer></script>
+<script src="js/urunler.js?v=1" defer></script>
 </body>
 </html>
