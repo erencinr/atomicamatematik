@@ -15,7 +15,14 @@
     const ad = u.querySelector('button');
     ad.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') ac(i); });
     ad.addEventListener('focus', () => ac(i));
-    ad.addEventListener('click', () => ac(i));
+    // Bilgisi zaten açık olan ada basınca soruların ve formun penceresi açılır (düğmesinde data-basvuru olan ürünler);
+    // fareyle ve klavyeyle bilgi önceden açıldığı için ilk basış, dokunmatik ekranda ikinci basış
+    let acikti = false;
+    ad.addEventListener('pointerdown', () => { acikti = u.classList.contains('acik'); });
+    ad.addEventListener('click', e => {
+      if (acikti || !e.detail) u.querySelector('a[data-basvuru]')?.click();
+      ac(i);
+    });
   });
   // Farenin olmadığı ya da bilginin çemberin altında durduğu ekranlarda ilk ürün açık başlar
   if (matchMedia('(hover: none), (max-width: 900px)').matches) ac(0);

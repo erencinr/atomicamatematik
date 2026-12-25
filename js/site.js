@@ -148,9 +148,9 @@
     if (location.hash === '#atolyeler') hashSlayt(); else goster(0);
   }
 
-  // Seviye tespit: tek soru tek ekran
-  const form = $('deg-form');
-  if (form) {
+  // Seviye tespit: tek soru tek ekran. Aynı form ürün penceresinde de kurulur; orada kimlikler "on" ile başlar, "urun" ürünün bilgisidir
+  const sihirbazKur = (form, on = '', urun = null) => {
+    const $ = id => form.querySelector('#' + on + id);
     const adimlar = [...form.querySelectorAll('.adim')], geriDugme = $('adim-geri');
     let adim = 0;
     const adimGoster = (n, odakla = true) => {
@@ -215,18 +215,21 @@
       if (ilkBosAdim() < adimlar.length - 1) { adimGoster(ilkBosAdim()); return; }
       if (ilk) { ilk.focus(); return; }
       const secilen = ad => [...form.querySelectorAll(`input[name="${ad}"]:checked`)].map(g => g.value).join(', ');
-      const atolyede = form.nerede.value === 'atolyede';
+      const atolyede = form.elements.nerede?.value === 'atolyede', yazili = secilen('yazili-tarihi');
+      const sinavYeri = yazili ? '' : atolyede ? 'Atölyede' : 'Evden, çevrimiçi';
       const kayitli = await gonder(form, {
         kaynak: 'sinav_formu', ad: form.veli.value, telefon: form.telefon.value, yer: form.yer.value, sinif: parseInt(secilen('sinif'), 10),
-        zorlanilan: secilen('konu'), beklenti: secilen('hedef'), sinav_yeri: atolyede ? 'Atölyede' : 'Evden, çevrimiçi',
+        zorlanilan: secilen('konu'), sinav_yeri: sinavYeri,
+        // Tabloda ürün sütunu yok; hangi üründen geldiği beklentinin başına yazılır
+        beklenti: (urun ? urun.ad + ' için' + (yazili ? ' (yazılı: ' + yazili + ')' : '') + ': ' : '') + secilen('hedef'),
       }, $('deg-wa'), [
-        'Merhaba, ücretsiz seviye tespit sınavına kaydolmak istiyorum.', '',
+        urun ? 'Merhaba, ' + urun.ad + ' için yazıyorum.' : 'Merhaba, ücretsiz seviye tespit sınavına kaydolmak istiyorum.', '',
         'Sınıf: ' + secilen('sinif'), 'Zorlandığı konular: ' + secilen('konu'), 'Beklentimiz: ' + secilen('hedef'),
-        'Sınav yeri: ' + (atolyede ? 'Atölyede' : 'Evden, çevrimiçi'),
+        yazili ? 'Yazılı: ' + yazili : 'Sınav yeri: ' + sinavYeri,
         'Veli: ' + form.veli.value.trim(), 'Telefon: ' + form.telefon.value.trim(), 'İl ve ilçe: ' + form.yer.value.trim(),
       ]);
       const once = kayitli ? 'S' : 'Mesajınız gelince s';
-      $('basari-metin').textContent = once + (atolyede
+      $('basari-metin').textContent = once + (yazili ? 'izi arayıp yazılı tarihini ve okulun konularını konuşacağız.' : atolyede
         ? 'izi arayıp size en yakın atölyede sınav günü ayarlayacağız. Sınavdan sonra bir matematik öğretmenimiz sonucu sizinle konuşacak.'
         : 'ınav bağlantısını göndereceğiz. Kısa rapordan sonra bir matematik öğretmenimiz sizi arayacak.');
       form.classList.add('gonderildi');
@@ -234,6 +237,12 @@
     form.querySelectorAll('.alan input').forEach(g => g.addEventListener('input', () => g.closest('.alan').classList.remove('hatali')));
     $('deg-duzelt').addEventListener('click', () => { form.classList.remove('gonderildi'); adimGoster(ilkBosAdim()); });
     adimGoster(0, false);
+    return () => adimGoster(ilkBosAdim());
+  };
+
+  const form = $('deg-form'), formKalibi = form?.cloneNode(true);
+  if (form) {
+    sihirbazKur(form);
 
     // Sayfadaki düğmeler formu önceden doldurur (sınıf, sınavın yeri)
     const sinifDugmeleri = [...document.querySelectorAll('.sinif-sec button')];
@@ -247,6 +256,69 @@
       form.dispatchEvent(new Event('tazele'));
     }));
   }
+
+  // Ürün penceresi: üst menüdeki "Ürünlerimiz" bağlantıları ve [data-basvuru] düğmeleri açıklama sayfası yerine
+  // aynı soruları ve formu pencerede açar. Yeni sekmede açmak isteyen (Ctrl, Cmd) yine sayfaya gider.
+  const SINAVLA = 'Önce ücretsiz seviye tespit sınavı, sonra çocuğunuza göre bir plan.';
+  const BASVURULAR = {
+    'cevrimici-atolye.html': { kod: 'cevrimici', ad: 'Çevrimiçi atölye', giris: SINAVLA },
+    'birebir-ozel-ders.html': { kod: 'ozel', ad: 'Özel ders', giris: SINAVLA },
+    'yaziliya-hazirlik.html': { kod: 'yazili', ad: 'Yazılıya hazırlık', giris: '5-8. sınıf yazılılarına, okulun konularına göre.' },
+  };
+  const secenekYaz = (ad, deger) => `<label class="secenek"><input type="radio" name="${ad}" value="${deger}"><span><b>${deger}</b></span></label>`;
+  const pencereler = {};
+  const pencereKur = (urun, kalip) => {
+    const f = kalip.cloneNode(true), on = urun.kod + '-', pencere = document.createElement('dialog');
+    if (KAYIT_ADRESI) metinler(f, true);
+    f.id = on + f.id;
+    f.querySelectorAll('[id]').forEach(o => { o.id = on + o.id; });
+    f.querySelectorAll('label[for]').forEach(o => { o.htmlFor = on + o.htmlFor; });
+    const yer = f.querySelector('[name="nerede"]').closest('.adim');
+    if (urun.kod !== 'ozel') f.elements.yer.closest('.alan').querySelector('.hata').textContent = 'İl ve ilçeyi yazın.';
+    // Çevrimiçi atölyede sınav hep evden: yer sorulmaz
+    if (urun.kod === 'cevrimici') yer.remove();
+    // Yazılıya hazırlık 5-8. sınıflara; sınav yeri yerine yazılının tarihi sorulur
+    if (urun.kod === 'yazili') {
+      ['3. sınıf', '4. sınıf'].forEach(d => f.querySelector(`[name="sinif"][value="${d}"]`).closest('label').remove());
+      f.querySelector('[name="sinif"]').closest('.secenekler').classList.add('ikili');
+      const emin = f.querySelector('[name="konu"][data-tek]');
+      emin.value = 'Emin değilim'; emin.nextElementSibling.firstElementChild.textContent = emin.value;
+      yer.querySelector('legend').textContent = 'Yazılı ne zaman?';
+      yer.querySelector('.secenekler').innerHTML = ['Bu hafta', 'Gelecek hafta', 'Daha sonra', 'Tarihi belli değil'].map(d => secenekYaz('yazili-tarihi', d)).join('');
+    }
+    pencere.className = 'basvuru basvuru-' + urun.kod;
+    pencere.setAttribute('aria-labelledby', on + 'baslik');
+    pencere.innerHTML = `<div class="basvuru-ust"><h2 id="${on}baslik">${urun.ad}</h2><p>${urun.giris}</p><button type="button" class="basvuru-kapat" aria-label="Pencereyi kapat"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div>`;
+    pencere.append(f);
+    document.body.append(pencere);
+    pencere.odakla = sihirbazKur(f, on, urun);
+    pencere.querySelector('.basvuru-kapat').addEventListener('click', () => pencere.close());
+    // Dışarı basınca kapanır; yazılanlar durur, aynı ürün yeniden açılınca kaldığı yerden sürer
+    let disarida = false;
+    pencere.addEventListener('pointerdown', e => { disarida = e.target === pencere; });
+    pencere.addEventListener('click', e => { if (disarida && e.target === pencere) pencere.close(); });
+    pencere.addEventListener('close', () => {
+      const d = pencere.donus;
+      (d?.offsetParent ? d : $('menu-ac'))?.focus({ preventScroll: true });
+      if (f.classList.contains('gonderildi')) { pencere.remove(); delete pencereler[urun.kod]; }
+    });
+    return pencere;
+  };
+  // Formu olmayan sayfada (öğretmen eğitimleri, atölye açın) form ana sayfadan alınır
+  const kalipAl = async () => formKalibi || document.importNode(
+    new DOMParser().parseFromString(await (await fetch('index.html')).text(), 'text/html').getElementById('deg-form'), true);
+  document.addEventListener('click', async e => {
+    if (e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    const a = e.target.closest('#menu a[href], a[data-basvuru]'), urun = a && BASVURULAR[a.dataset.basvuru || a.getAttribute('href')];
+    if (!urun || !window.HTMLDialogElement) return;
+    e.preventDefault();
+    try {
+      const pencere = pencereler[urun.kod] ??= pencereKur(urun, await kalipAl());
+      pencere.donus = a.closest('.acilir')?.querySelector('button') || a;
+      if (!pencere.open) pencere.showModal();
+      pencere.odakla();
+    } catch { location.href = a.dataset.basvuru || a.href; }
+  });
 
   // "Nerede açılmasını istiyorsun?": istenen ilçeler tabloda sayılır
   const yerForm = $('yer-form');
