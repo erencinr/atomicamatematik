@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=20261224i">
+<link rel="stylesheet" href="css/site.css?v=20261225z">
 </head>
 <body>
 
@@ -50,7 +50,7 @@
     <a class="logo" href="index.html" aria-label="Atomica Matematik Atölyesi, ana sayfa"><img src="img/atomica-logo-beyaz-atolye.png" alt="" width="171" height="46"></a>
     <ul class="menu" id="menu">
       <li class="acilir"><button type="button" aria-expanded="false" aria-controls="alt-baslangic">Başlangıç</button>
-        <ul class="alt-menu" id="alt-baslangic"><li><a href="nasil-calisir.html">Nasıl çalışır?</a></li><li><a href="atolyede-ogrenme.html">Atölyede öğrenme</a></li><li><a href="cevrimici-atolye.html">Çevrimiçi atölye</a></li><li><a href="seviye-tespit-sinavi.html">Ücretsiz seviye tespit sınavı</a></li></ul></li>
+        <ul class="alt-menu" id="alt-baslangic"><li><a href="atolyede-ogrenme.html">Atölyede öğrenme</a></li><li><a href="cevrimici-atolye.html">Çevrimiçi atölye</a></li><li><a href="seviye-tespit-sinavi.html">Ücretsiz seviye tespit sınavı</a></li></ul></li>
       <li class="acilir"><button type="button" aria-expanded="false" aria-controls="alt-neden">Neden Atomica?</button>
         <ul class="alt-menu" id="alt-neden"><li><a href="atomica-yontemi.html">Atomica yöntemi</a></li><li><a href="velilerden.html">Velilerden</a></li><li><a href="hakkimizda.html">Hakkımızda</a></li></ul></li>
       <li class="acilir"><button type="button" aria-expanded="false" aria-controls="alt-programlar">Dersler</button>
@@ -197,9 +197,11 @@
 <main>
 <section class="bolum beyaz" id="programlar" aria-labelledby="prog-baslik">
   <div class="ic">
-    <h2 id="prog-baslik">Derslerimiz</h2>
-    <p class="giris">3-8. sınıflar için. Hepsi ücretsiz seviye tespit sınavıyla başlar.</p>
-    <div class="programlar dortlu">
+    <div class="ders-bas">
+      <h2 id="prog-baslik">Derslerimiz</h2>
+      <div class="ders-sinif"><p>3. sınıftan 8. sınıfa kadar</p><ul aria-label="Sınıflar"><li>3</li><li>4</li><li>5</li><li>6</li><li>7</li><li>8</li></ul></div>
+    </div>
+    <div class="programlar besli">
       <article class="program">
         <img src="img/yol-elle-yz.webp" alt="İki öğrenci atölyede kesir şeritleri ve onluk bloklarla çalışıyor" width="900" height="675" loading="lazy">
         <div class="program-ic">
@@ -231,6 +233,16 @@
         </div>
       </article>
       <article class="program">
+        <img src="img/ders-cevrimici.webp" alt="Dizüstü bilgisayarda canlı ders: matematik öğretmeni ve üç öğrenci" width="1000" height="625" loading="lazy">
+        <div class="program-ic">
+          <p class="program-yol"><span class="yol-isaret" style="background:var(--mavi)"></span>Evden, canlı</p>
+          <h3>Çevrimiçi atölye</h3>
+          <p class="program-ozet">Matematik öğretmeniyle canlı ders.</p>
+          <ul class="program-liste"><li>Grup dersi ya da özel ders</li><li>Türkiye'nin her yerinden katılım</li></ul>
+          <div class="program-dugmeler"><a class="dugme dugme-cizgi" href="cevrimici-atolye.html">Detaya bak</a><a class="dugme dugme-amber" href="#degerlendirme">Ücretsiz sınav</a></div>
+        </div>
+      </article>
+      <article class="program">
         <img src="img/yol-yazarak-yz.webp" alt="Bir öğrenci defterine yazıyor" width="900" height="675" loading="lazy">
         <div class="program-ic">
           <p class="program-yol"><span class="yol-isaret" style="background:var(--amber)"></span>Yazılı öncesi</p>
@@ -241,8 +253,13 @@
         </div>
       </article>
     </div>
-    <p class="programlar-okul">Atölyeye gelemiyorsanız <a href="cevrimici-atolye.html">çevrimiçi atölyede</a> de grup dersi ve özel ders var.</p>
-    <p class="programlar-okul" id="ogretmenler">Öğretmen, okul ya da kurs merkezi yöneticisi misiniz? <a href="ogretmen-egitimleri.html">Öğretmen eğitimlerimize bakın</a> ya da <a href="okulunuza-atolye.html">bir Matematik Atölyesi açın</a>.</p>
+    <div class="kurum-cagri" id="ogretmenler">
+      <div>
+        <h3>Öğretmen, okul ya da kurs merkezi yöneticisi misiniz?</h3>
+        <div class="kc-dugmeler"><a class="dugme dugme-amber" href="okulunuza-atolye.html">Matematik Atölyesi açın</a><a class="dugme dugme-beyaz" href="ogretmen-egitimleri.html">Öğretmen eğitimlerimize bakın</a></div>
+      </div>
+      <img src="img/hero-atolye-yz.webp" alt="Öğretmen ve üç öğrenci geometri tahtasının başında çalışıyor" loading="lazy">
+    </div>
   </div>
 </section>
 
@@ -257,11 +274,14 @@
   </div>
 </section>
 
-<section class="bolum beyaz" id="nasil" aria-labelledby="nasil-baslik">
+<section class="bolum ana-nasil" id="nasil" aria-labelledby="nasil-baslik">
   <div class="ic">
     <h2 id="nasil-baslik">Nasıl çalışır?</h2>
-    <ol class="adimlar"><li><h3>Ücretsiz seviye tespit sınavına girin</h3><p>Evden çevrimiçi ya da size en yakın atölyede. Sınav, çocuğunuzun güçlü yanlarını ve zorlandığı kavramları gösterir.</p></li><li><h3>Çocuğunuza özel planı çıkaralım</h3><p>Sonucu bir matematik öğretmenimiz sizinle konuşur. Hangi kavramdan başlanacağını ve hangi sırayla ilerleneceğini birlikte belirleriz.</p></li><li><h3>Atölyede ya da evden başlayın</h3><p>Matematik Atölyesi'nde masada, materyallerle ya da çevrimiçi atölyede canlı derste. Öğrendiğini Atomica App'te oyunla pekiştirir.</p></li></ol>
-    <div style="margin-top:40px"><a class="dugme dugme-amber" href="#degerlendirme">Ücretsiz sınava kaydolun</a></div>
+    <ol class="uyg-uclu na-adimlar">
+      <li><div class="uk-gorsel"><img src="img/nasil-1-sinav.webp" alt="Tablette seviye tespit sınavı: kesir sorusu ve seçenekler" width="1000" height="750" loading="lazy"><span class="na-no" aria-hidden="true">1</span></div><h3>Ücretsiz seviye tespit sınavına girin</h3><p>Evden çevrimiçi ya da size en yakın atölyede. Sınav, çocuğunuzun güçlü yanlarını ve zorlandığı kavramları gösterir.</p><a class="dugme dugme-lacivert" href="#degerlendirme">Ücretsiz sınava kaydolun</a></li>
+      <li><div class="uk-gorsel"><img src="img/nasil-2-plan.webp" alt="Öğretmen, kavramların sırasını gösteren öğrenme planını anlatıyor" width="1000" height="750" loading="lazy"><span class="na-no" aria-hidden="true">2</span></div><h3>Çocuğunuza özel planı çıkaralım</h3><p>Sonucu bir matematik öğretmenimiz sizinle konuşur. Hangi kavramdan başlanacağını ve hangi sırayla ilerleneceğini birlikte belirleriz.</p><a class="dugme dugme-beyaz" href="atomica-yontemi.html">Süreci inceleyin</a></li>
+      <li><div class="uk-gorsel"><img src="img/nasil-3-ders.webp" alt="Bilgisayarda canlı ders, masada kesir şeritleri ve onluk bloklar" width="1000" height="750" loading="lazy"><span class="na-no" aria-hidden="true">3</span></div><h3>Atölyede ya da evden başlayın</h3><p>Matematik Atölyesi'nde masada, materyallerle ya da çevrimiçi atölyede canlı derste. Öğrendiğini Atomica App'te oyunla pekiştirir.</p><a class="dugme dugme-amber" href="#programlar">Derslerimize bakın</a></li>
+    </ol>
   </div>
 </section>
 
@@ -335,9 +355,9 @@
   <div class="ic">
 <div class="yan-yana ikili"><div>
     <h2 id="biz-baslik">Biz kimiz?</h2>
-    <p class="giris">Atomica'yı üç kişi kurduk: bir matematik öğretmeni, bir yazılımcı ve bir sosyal bilgiler öğretmeni. Amacımız matematikten korkan çocuğa kendi düşünme gücüne güvenini geri kazandırmak.</p>
+    <p class="giris">Atomica'yı yıllarını eğitime vermiş eğitimciler olarak kurduk. Amacımız matematikten korkan çocuğa kendi düşünme gücüne güvenini geri kazandırmak.</p>
     <p class="giris">Bugün Küçükyalı ve Çekmeköy'de iki Matematik Atölyemiz, çevrimiçi atölyemiz ve 5. sınıf için Atomica App'imiz var. Ücretsiz matematikatolye.com'u da biz hazırlıyoruz.</p>
-    <ul class="kurucu-satir"><li><b>Gizem Aynacı</b><span>CEO, kurucu ortak</span></li><li><b>Tarık Akyol</b><span>CTO, kurucu ortak</span></li><li><b>Eren Çınar</b><span>Kurucu ortak</span></li></ul>
+    <ul class="kurucu-satir"><li><b>Gizem Aynacı</b><span>CEO, kurucu ortak</span></li><li><b>Salih Özcan</b><span>Kurucu ortak</span></li><li><b>Eren Çınar</b><span>Kurucu ortak</span></li></ul>
     <div class="ikili-dugmeler"><a class="dugme dugme-lacivert" href="hakkimizda.html">Hakkımızda</a></div>
   </div><img src="img/koridor-pano.webp" alt="Matematik Atölyesi koridor panosu" loading="lazy"></div>
   </div>

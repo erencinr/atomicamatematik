@@ -490,4 +490,16 @@
       if (!g[0].isIntersecting) v.pause(); else if (!elle) oynat();
     }, { threshold: 0.35 }).observe(k);
   });
+
+  /* Atomica yöntemi: adımdaki düğme videoyu o andan başlatır */
+  const yonVideo = document.getElementById('yontem-film');
+  if (yonVideo) document.querySelectorAll('.yon-an').forEach(d => d.addEventListener('click', () => {
+    const an = Number(d.dataset.an);
+    const git = () => { yonVideo.currentTime = an; };
+    if (yonVideo.readyState) git(); else yonVideo.addEventListener('loadedmetadata', git, { once: true });
+    const s = yonVideo.play();
+    if (s && s.catch) s.catch(() => {});
+    yonVideo.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    yonVideo.focus({ preventScroll: true });
+  }));
 })();
