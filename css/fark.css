@@ -1,0 +1,49 @@
+/* Yalnız ana sayfadaki "Farkımız ne?": geometri tahtası. Noktalar çivi, çizimler çivilere gerilen lastiklerin içinde. */
+/* --g: iki çivi arası. Genişlik 24 aralık; bütün köşeler bir çiviye denk gelir. */
+.fark-tahta{--g:calc((min(100vw,var(--en)) - 2*var(--kenar))/24);background-image:none;overflow:hidden;overflow:clip}
+.fark-tahta{padding-bottom:clamp(36px,4vw,56px)}
+.fark-tahta h2,.fk{position:relative;z-index:1}
+.fark-tahta h2{width:fit-content;background:var(--lacivert);box-shadow:0 0 0 .18em var(--lacivert);z-index:2}
+.fk{list-style:none;margin:calc(var(--g)*.7) 0 0;padding:0;display:grid;grid-template-columns:7fr 8fr 7fr;column-gap:var(--g)}
+.fk::before{content:"";position:absolute;z-index:-1;inset:calc(var(--g)*-8.5) calc(var(--g)*-30.5) auto;height:calc(var(--g)*16);background:radial-gradient(circle,#3a4590 0 2.6px,transparent 3.2px) 0 0/var(--g) var(--g)}
+.fk-1{--lastik:var(--amber)}.fk-2{--lastik:#1cb0e3}.fk-3{--lastik:#f0586c}
+.fk-sahne{display:block;width:100%;height:auto;overflow:visible;font-family:Rubik,sans-serif}
+.fk-lastik{fill:none;stroke:var(--lastik);stroke-width:17;stroke-linejoin:round;filter:drop-shadow(0 6px 5px rgba(5,8,40,.5))}
+.fk-civi{fill:#fff;stroke:var(--lacivert-derin);stroke-width:4.5}
+.fk-kesir text,.fk-tam{font-weight:700;font-size:21px;text-anchor:middle;fill:#fff}.fk-tam{font-size:30px}
+.fk-kesir path{stroke:#fff;stroke-width:3;stroke-linecap:round}
+.fk-koyu text{fill:var(--lacivert)}.fk-koyu path{stroke:var(--lacivert)}
+/* Sahnelerin son hali durağan haldir; hareket yalnız oraya nasıl gelindiğini gösterir */
+.fk-el{transform-origin:480px 330px}.fk-basamak{transform-box:fill-box;transform-origin:center}.fk-kol{transform-origin:332px 330px}.fk-sevinc{transform-origin:332px 260px}
+.bekle .fk-el{transform:translate(12px,0) rotate(17deg)}.bekle .fk-basamak{transform:translate(64px,-212px) rotate(13deg)}.bekle .fk-yolcu{transform:translate(-90px,50px)}.bekle .fk-kol{transform:translateY(60px) scaleY(.6)}.bekle .fk-sevinc{transform:scale(.3);opacity:0}
+.oyna .fk-el{animation:fk-el 1s .45s cubic-bezier(.3,1.3,.5,1) both}
+.oyna .fk-basamak{animation:fk-basamak .75s .45s cubic-bezier(.5,0,.75,1) both}
+.oyna .fk-yolcu{animation:fk-yolcu .6s 1.3s ease-in-out both}
+.oyna .fk-kol{animation:fk-kol .5s .45s cubic-bezier(.3,1.5,.5,1) both}
+.oyna .fk-sevinc{animation:fk-sevinc .7s .6s cubic-bezier(.16,1,.3,1) both}
+@keyframes fk-el{from{transform:translate(12px,0) rotate(17deg)}to{transform:none}}
+@keyframes fk-basamak{from{transform:translate(64px,-212px) rotate(13deg)}55%{transform:translate(0,-190px)}to{transform:none}}
+@keyframes fk-yolcu{from{transform:translate(-90px,50px)}50%{transform:translate(-45px,-42px)}to{transform:none}}
+@keyframes fk-kol{from{transform:translateY(60px) scaleY(.6)}to{transform:none}}
+@keyframes fk-sevinc{from{transform:scale(.3);opacity:0}to{transform:none;opacity:1}}
+.fk h3{margin:calc(var(--g)*.65) 0 8px;font-size:clamp(23px,2vw,27px)}
+.fk p{margin:0 0 12px;color:var(--acik-yazi);max-width:36ch}
+.fk a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:#fff;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.28em;text-decoration-color:var(--lastik)}
+@media (max-width:900px){
+  .fark-tahta{--g:calc((min(100vw,560px) - 2*var(--kenar))/8)}
+  .fk{grid-template-columns:minmax(0,calc(var(--g)*8));justify-content:center;row-gap:calc(var(--g)*1.25)}
+  .fk-1 .fk-sahne{width:calc(var(--g)*7)}
+  .fk-3 .fk-sahne{width:calc(var(--g)*7);margin-left:var(--g)}
+  .fk::before{background-image:none}
+  .fk li{position:relative}
+  .fk li::before{content:"";position:absolute;z-index:-1;inset:calc(var(--g)*-.5) calc(var(--g)*-12.5) auto;height:calc(var(--g)*8);background:radial-gradient(circle,#3a4590 0 2.4px,transparent 3px) 0 0/var(--g) var(--g)}
+}
+/* Tablet: şekil solda, yazısı yanında */
+@media (min-width:621px) and (max-width:900px){
+  .fark-tahta{--g:calc((100vw - 2*var(--kenar))/16)}
+  .fk{grid-template-columns:minmax(0,1fr);row-gap:var(--g)}
+  .fk li{display:grid;grid-template-columns:calc(var(--g)*8) minmax(0,1fr);grid-template-rows:1fr auto auto 1fr;column-gap:var(--g);justify-items:start}
+  .fk-sahne{grid-row:1/5;align-self:center;width:calc(var(--g)*8)}
+  .fk h3{grid-column:2;grid-row:1;align-self:end;margin-top:0}.fk p{grid-column:2;grid-row:2}.fk a{grid-column:2;grid-row:3;align-self:start}
+  .fk li::before{right:auto;width:calc(var(--g)*21)}
+}
