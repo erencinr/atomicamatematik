@@ -1401,3 +1401,12 @@ main > .bolum.ad-ev:not(.beyaz):not(.tabela):not(.degerlendirme):not(.mt){backgr
 @media (max-width:700px){.ay-makale section{grid-template-columns:minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){.ay-kare video,.ay-sahne .ay-kare,.ay-sahne .ay-kare.secili,.ay-metin,.ay-kart,.ay-kart-gorsel > img,.ay-oynat span,.ay-yaklasim summary::after,.ay-kaynakca a span{transition:none}.ay-yaklasim[open] .ay-acik{animation:none}.ay-kart:nth-child(n):hover .ay-kart-gorsel > img,.ay-oynat:hover span{transform:none}}
 /* /ay- */
+
+/* Ana sayfa banner'ı: Atomica Dijital Uygulama slaytı (tablet ve telefon .uyg-video'dan gelir) */
+.slayt-uyg h2{font-size:clamp(32px,3.5vw,48px);max-width:none;text-wrap:balance}
+.magaza-dugme.amblemli{flex-direction:row;align-items:center;justify-content:flex-start;gap:12px;padding:8px 18px 8px 14px}
+.amblemli svg{flex:none}
+.amblemli .kucuk{display:block}
+@media (min-width:901px){.slayt-uyg{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(26px,3vw,40px)}}
+@media (max-width:480px){.slayt-uyg .eylem{gap:10px}.slayt-uyg .eylem .dugme{padding-left:20px;padding-right:20px}.slayt-uyg .magaza{gap:10px;margin-top:12px}.slayt-uyg .amblemli{min-width:0;gap:10px;padding:8px 14px 8px 12px}}
+/* /Atomica Dijital Uygulama slaytı */

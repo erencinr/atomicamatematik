@@ -79,7 +79,8 @@
     const SURE = 8000; let simdiki = 0, zamanlayici = null, kalan = SURE, basla = 0;
     vitrin.style.setProperty('--sure', SURE + 'ms');
     const videolar = [...vitrin.querySelectorAll('.slayt-video video')];
-    const oynuyor = () => videolar.some(v => !v.paused && !v.ended);
+    const tanitimlar = [...vitrin.querySelectorAll('.uyg-ekran video')];
+    const oynuyor = () => videolar.some(v => !v.paused && !v.ended) || tanitimlar.some(v => !v.muted && !v.paused && !v.ended);
     const goster = (i, yon = 1) => {
       videolar.forEach(v => v.pause());
       simdiki = (i + slaytlar.length) % slaytlar.length;
@@ -135,6 +136,11 @@
       v.addEventListener('pause', () => { if (!vitrin.matches(':hover') && !vitrin.contains(document.activeElement)) surdur(); });
       v.addEventListener('ended', () => { const odak = document.activeElement === v; v.controls = false; v.load(); dugme.hidden = false; kutu.classList.remove('oynuyor'); if (odak) dugme.focus(); });
     });
+    // Uygulama slaytı: tanıtım videosu sesli izlenirken slider bekler
+    tanitimlar.forEach(v => ['play', 'volumechange', 'pause', 'ended'].forEach(o => v.addEventListener(o, () => {
+      if (oynuyor()) durdur();
+      else if (vitrin.classList.contains('durdu') && !vitrin.matches(':hover') && !vitrin.contains(document.activeElement)) surdur();
+    })));
     document.querySelectorAll('[data-slayt]').forEach(a => a.addEventListener('click', () => goster(+a.dataset.slayt)));
     // Başka sayfadaki "Atölye Bul" buraya #atolyeler ile gelir
     const hashSlayt = () => { if (location.hash === '#atolyeler') { goster(0); vitrin.scrollIntoView(); } };
@@ -375,13 +381,27 @@
     const telefon = () => kutu.parentElement.classList.toggle('sesli', !v.muted && !v.paused);
     ['volumechange', 'play', 'pause', 'ended'].forEach(o => v.addEventListener(o, telefon));
     v.addEventListener('volumechange', () => { dugme.hidden = !v.muted; });
+    // Ana sayfa slider'ında: video yalnız kendi slaytı açıkken oynar, slayt değişince durur ve sessize döner.
+    // Sessiz önizleme açılış logosunu atlar (data-basla, saniye); "Sesli izle" baştan oynatır
+    const slayt = kutu.closest('.slayt'), acik = () => !slayt || slayt.classList.contains('aktif');
+    let gorunur = false, bak = () => {};
+    const basaAl = () => { if (v.dataset.basla) v.currentTime = +v.dataset.basla; };
+    if (slayt) {
+      v.controls = false; basaAl();
+      v.addEventListener('volumechange', () => { v.controls = !v.muted; });
+      new MutationObserver(() => {
+        if (!acik()) { if (!v.paused) { kendisiDurdu = true; v.pause(); } v.muted = true; v.loop = true; elleDurdu = false; basaAl(); }
+        else bak();
+      }).observe(slayt, { attributes: true, attributeFilter: ['class'] });
+    }
     v.addEventListener('pause', () => { elleDurdu = !kendisiDurdu; kendisiDurdu = false; });
     v.addEventListener('play', () => { elleDurdu = false; });
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    new IntersectionObserver(([g]) => {
-      if (g.isIntersecting) { if (!elleDurdu && !v.ended) v.play().catch(() => {}); }
+    bak = () => {
+      if (gorunur && acik()) { if (!elleDurdu && !v.ended) v.play().catch(() => {}); }
       else if (!v.paused && v.muted) { kendisiDurdu = true; v.pause(); }
-    }, { threshold: .35 }).observe(v);
+    };
+    new IntersectionObserver(([g]) => { gorunur = g.isIntersecting; bak(); }, { threshold: .35 }).observe(v);
   });
 
   // Atomica App oyun şeridi: kendiliğinden sağa ve sola kayar; kapağın üzerine gelince oyun içi video oynar
