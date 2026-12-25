@@ -491,15 +491,93 @@
     }, { threshold: 0.35 }).observe(k);
   });
 
-  /* Atomica yöntemi: adımdaki düğme videoyu o andan başlatır */
-  const yonVideo = document.getElementById('yontem-film');
-  if (yonVideo) document.querySelectorAll('.yon-an').forEach(d => d.addEventListener('click', () => {
-    const an = Number(d.dataset.an);
-    const git = () => { yonVideo.currentTime = an; };
-    if (yonVideo.readyState) git(); else yonVideo.addEventListener('loadedmetadata', git, { once: true });
-    const s = yonVideo.play();
-    if (s && s.catch) s.catch(() => {});
-    yonVideo.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-    yonVideo.focus({ preventScroll: true });
-  }));
+  /* Atölyede öğrenme: ders videosu ekrandayken sessiz oynar; altındaki cümleler videoyla birlikte ilerler */
+  const dersFilm = document.getElementById('ders-film');
+  if (dersFilm) {
+    const dur = document.querySelector('.ad-dur'), anlar = [...document.querySelectorAll('.ad-anlar button')];
+    let elle = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const oynat = () => { const s = dersFilm.play(); if (s && s.catch) s.catch(() => {}); };
+    const isaretle = () => {
+      const t = dersFilm.currentTime;
+      const son = anlar.reduce((s, d, i) => t >= Number(d.dataset.an) - 0.05 ? i : s, 0);
+      anlar.forEach((d, i) => { d.parentNode.classList.toggle('simdi', i === son); if (i === son) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
+    };
+    dersFilm.addEventListener('play', () => { dur.textContent = 'Videoyu durdur'; });
+    dersFilm.addEventListener('pause', () => { dur.textContent = 'Videoyu oynat'; });
+    dersFilm.addEventListener('timeupdate', isaretle);
+    dur.addEventListener('click', () => { if (dersFilm.paused) { elle = false; oynat(); } else { elle = true; dersFilm.pause(); } });
+    anlar.forEach(d => d.addEventListener('click', () => {
+      const git = () => { dersFilm.currentTime = Number(d.dataset.an); isaretle(); };
+      if (dersFilm.readyState) git(); else dersFilm.addEventListener('loadedmetadata', git, { once: true });
+      elle = false; oynat();
+    }));
+    isaretle();
+    if ('IntersectionObserver' in window) new IntersectionObserver(g => {
+      if (!g[0].isIntersecting) dersFilm.pause(); else if (!elle) oynat();
+    }, { threshold: 0.35 }).observe(dersFilm);
+  }
+
+  /* Atomica yöntemi: ders videosu, üstündeki düğmeyle açılır; kendiliğinden başlamaz */
+  document.querySelectorAll('.ay-film').forEach(kutu => {
+    const v = kutu.querySelector('video'), d = document.createElement('button');
+    d.type = 'button'; d.className = 'ay-oynat'; d.setAttribute('aria-label', 'Ders videosunu oynatın');
+    d.innerHTML = '<span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.4v17.2a1 1 0 0 0 1.5.86l14.6-8.6a1 1 0 0 0 0-1.72L6.5 2.54A1 1 0 0 0 5 3.4z" fill="currentColor"/></svg></span>';
+    v.removeAttribute('controls'); kutu.append(d);
+    const ac = () => { v.setAttribute('controls', ''); d.remove(); };
+    d.addEventListener('click', () => { ac(); v.focus({ preventScroll: true }); const s = v.play(); if (s && s.catch) s.catch(() => {}); });
+    v.addEventListener('play', ac, { once: true });
+  });
+
+  /* Atomica yöntemi: yedi aşama. Metin kaydıkça görüntü değişir; her aşama düğmeden de seçilir */
+  document.querySelectorAll('.ay-akis').forEach(akis => {
+    const asamalar = [...akis.querySelectorAll('.ay-asama')], kareler = asamalar.map(a => a.querySelector('.ay-kare'));
+    const sahne = akis.querySelector('.ay-sahne'), baglar = [...akis.querySelectorAll('.ay-ilerleme a')], sayac = akis.querySelector('.ay-sayac b');
+    const genis = matchMedia('(min-width: 961px)'), az = matchMedia('(prefers-reduced-motion: reduce)');
+    const DUR = '<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2h3.6v14H4zM10.4 2H14v14h-3.6z" fill="currentColor"/></svg>', OYNA = '<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2l12 7-12 7z" fill="currentColor"/></svg>';
+    let secili = -1, durdu = false, gorunur = false;
+    const film = i => {
+      const k = kareler[i];
+      if (!k.dataset.film || az.matches) return null;
+      let v = k.querySelector('video');
+      if (!v) {
+        v = document.createElement('video');
+        v.muted = v.loop = v.playsInline = true; v.preload = 'auto'; v.src = k.dataset.film; v.tabIndex = -1; v.setAttribute('aria-hidden', 'true');
+        v.addEventListener('playing', () => k.classList.add('oynuyor'));
+        const d = document.createElement('button');
+        d.type = 'button'; d.className = 'ay-durdur';
+        d.addEventListener('click', () => { durdu = !durdu; yenile(); });
+        k.append(v, d);
+      }
+      return v;
+    };
+    const yenile = () => {
+      kareler.forEach((k, i) => {
+        const v = i === secili && gorunur ? film(i) : k.querySelector('video'), d = k.querySelector('.ay-durdur');
+        if (d) { d.innerHTML = durdu ? OYNA : DUR; d.setAttribute('aria-label', durdu ? 'Görüntüyü oynatın' : 'Görüntüyü durdurun'); }
+        if (!v) return;
+        if (i === secili && gorunur && !durdu) { const s = v.play(); if (s && s.catch) s.catch(() => {}); } else v.pause();
+      });
+    };
+    const sec = i => {
+      if (i === secili) return;
+      secili = i;
+      [asamalar, kareler].forEach(l => l.forEach((e, n) => e.classList.toggle('secili', n === i)));
+      baglar.forEach((b, n) => { if (n === i) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
+      sayac.textContent = String(i + 1).padStart(2, '0');
+      yenile();
+    };
+    const yerlestir = () => { kareler.forEach((k, i) => { if (genis.matches) sahne.append(k); else asamalar[i].prepend(k); }); yenile(); };
+    akis.classList.add('ay-canli');
+    sec(0); yerlestir();
+    genis.addEventListener('change', yerlestir);
+    baglar.forEach((b, i) => b.addEventListener('click', e => {
+      e.preventDefault();
+      asamalar[i].scrollIntoView({ block: genis.matches ? 'center' : 'start', behavior: az.matches ? 'auto' : 'smooth' });
+      asamalar[i].focus({ preventScroll: true });
+    }));
+    const goz = new IntersectionObserver(l => l.forEach(g => { if (g.isIntersecting) sec(asamalar.indexOf(g.target)); }), { rootMargin: '-50% 0px -50% 0px' });
+    asamalar.forEach(a => goz.observe(a));
+    new IntersectionObserver(([g]) => { gorunur = g.isIntersecting; yenile(); }).observe(akis);
+  });
+  /* /ay- */
 })();
