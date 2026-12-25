@@ -798,30 +798,15 @@ main > .bolum:not(.beyaz):not(.tabela):not(.degerlendirme):not(.mt){background-i
 @media (max-width:700px){.iletisim-serit .is-sol{gap:16px}.iletisim-serit .is-sol li:nth-child(n+2) span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.iletisim-serit .is-sag{gap:14px}}
 @media (min-width:1560px){.iletisim-serit .ic{max-width:calc(var(--en) + 120px)}}
 /* Uygulama sayfası: dört renkli özellik kartı */
-.ozellik4{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
-.ozellik4 li{border-radius:22px;padding:28px 26px 32px;color:#fff;display:flex;flex-direction:column;gap:14px}
-.ozellik4 li:nth-child(1){background:linear-gradient(160deg,#0596c9,#0aa9dc)}
-.ozellik4 li:nth-child(2){background:linear-gradient(160deg,#2f9fc7,#0d93b9)}
-.ozellik4 li:nth-child(3){background:linear-gradient(160deg,#6a3fb0,#7c52c4)}
-.ozellik4 li:nth-child(4){background:linear-gradient(160deg,#0a1a7a,#0a1042)}
-.ozellik4 .oz-no{font-weight:700;font-size:15px;opacity:.75;letter-spacing:.04em}
-.ozellik4 .oz-ikon{width:56px;height:56px;border-radius:14px;background:rgba(255,255,255,.2);display:grid;place-items:center}
-.ozellik4 h3{font-size:21px;line-height:1.2;color:#fff}
-.ozellik4 p{margin:0;color:rgba(255,255,255,.9);font-size:15.5px;line-height:1.55}
 /* oyun kartları */
-.oyun6{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.oyun6 li{background:#fff;border-radius:16px;padding:22px 24px;box-shadow:0 14px 30px -24px rgba(10,16,66,.5)}
-.oyun6 .oyun-tur{display:inline-block;font-size:13px;font-weight:700;color:var(--mor);background:rgba(124,92,242,.1);border-radius:999px;padding:4px 10px;margin-bottom:10px}
-.oyun6 h3{font-size:19px}
-.oyun6 p{margin:6px 0 0;color:var(--yazi-ikincil);font-size:15px}
 .adimlar.bes{grid-template-columns:repeat(5,minmax(0,1fr))}
 .yaklasim{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
 .yaklasim li{background:var(--zemin);border:1px solid var(--cizgi);border-radius:999px;padding:8px 16px;font-weight:600;font-size:15px}
 .ust-hiza{align-items:start}
 .dugme-cizgi-koyu{background:transparent;color:var(--lacivert);box-shadow:inset 0 0 0 2px var(--lacivert)}
 .dugme-cizgi-koyu:hover{background:var(--lacivert);color:#fff}
-@media (max-width:1080px){.ozellik4{grid-template-columns:repeat(2,minmax(0,1fr))}.adimlar.bes{grid-template-columns:repeat(2,minmax(0,1fr))}.oyun6{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:640px){.ozellik4,.oyun6,.adimlar.bes{grid-template-columns:1fr}}
+@media (max-width:1080px){.adimlar.bes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.adimlar.bes{grid-template-columns:1fr}}
 /* Yan yana sütunlarda satırlar alt alta: başlık üstte, metin altta */
 .yan-yana .satirlar li:not(:has(> a)){grid-template-columns:1fr;gap:4px;padding:16px 0}
 /* Bölümler arası boşluk: daha sıkı */
@@ -985,3 +970,161 @@ input.tuzak{position:absolute!important;left:-9999px;width:1px!important;height:
 .slayt-video .video-oynat[hidden]{display:none}
 .slayt-video .video-oynat:hover{background:#f1ecfb}
 @media (max-width:900px){.gorsel.slayt-video{margin-top:22px!important}.slayt-video video{width:min(400px,calc(100vw - 2 * var(--kenar) - 34px))}}
+
+/* Atomica App: üstte tanıtım videosu */
+.uyg-ust{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(26px,3vw,40px)}
+.uyg-ust h1{font-size:clamp(28px,2.85vw,40px);line-height:1.14;text-wrap:balance}
+.gorsel.uyg-video{max-width:none}
+/* Tablet (video) ve sağ alt köşesine binen yatay telefon (durağan ekran); sesli izlerken telefon çekilir, videonun düğmeleri açıkta kalır */
+.uyg-cihazlar{position:relative;padding:0 5% 11% 0}
+.uyg-ekran{position:relative;padding:clamp(9px,1.1vw,15px);border-radius:clamp(18px,2vw,28px);background:#14172b;box-shadow:inset 0 0 0 2px #4a5078,0 34px 60px -28px rgba(0,0,0,.7)}
+.uyg-ekran::before{content:"";position:absolute;left:clamp(3px,.4vw,5px);top:50%;width:5px;height:5px;margin-top:-2px;border-radius:50%;background:#4a5078}
+.uyg-telefon{position:absolute;right:0;bottom:0;width:43%;padding:clamp(4px,.55vw,7px);border-radius:clamp(14px,1.8vw,25px);background:#14172b;box-shadow:inset 0 0 0 2px #6a719f,0 26px 44px -14px rgba(0,0,0,.8);transition:opacity .35s ease,transform .35s ease}
+.uyg-cihazlar.sesli .uyg-telefon{opacity:0;transform:translateY(24px);pointer-events:none}
+.gorsel.uyg-video .uyg-telefon img{display:block;width:100%;height:auto;max-height:none;aspect-ratio:2/1;object-fit:cover;border-radius:clamp(10px,1.35vw,19px);box-shadow:none}
+.uyg-telefon::after{content:"";position:absolute;left:10px;top:50%;width:6px;height:26%;border-radius:9px;background:#14172b;transform:translateY(-50%)}
+.uyg-ekran video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:clamp(8px,1vw,14px)}
+.uyg-sesli{position:absolute;right:26px;top:26px;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:0;border-radius:999px;background:#fff;color:var(--lacivert);font:600 16px Rubik,sans-serif;cursor:pointer;box-shadow:0 10px 24px -8px rgba(0,0,0,.6)}
+.uyg-sesli[hidden]{display:none}
+.uyg-sesli:hover{background:#e6f5fb}
+
+/* Atomica App: uygulama ekranlı dört kart */
+.uyg-kartlar{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.uyg-kartlar li{border-radius:26px;padding:12px 12px 28px;background:#04759c;color:#fff}
+.uyg-kartlar li:nth-child(2){background:var(--amber);color:var(--lacivert-derin)}
+/* Marka yeşili #12a588, beyaz yazı okunsun diye bir ton koyu */
+.uyg-kartlar li:nth-child(3){background:#0a8570}
+.uyg-kartlar li:nth-child(4){background:var(--lacivert)}
+.uyg-kare{border-radius:16px;overflow:hidden;aspect-ratio:16/9;background:var(--lacivert-derin)}
+.uyg-kare img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.uyg-kartlar li:hover .uyg-kare img{transform:scale(1.04)}
+.uyg-kartlar h3{margin:22px 14px 0;font-size:clamp(21px,2vw,26px);line-height:1.2;color:inherit}
+.uyg-kartlar p{margin:10px 14px 0;max-width:52ch;font-size:16.5px;line-height:1.55;color:inherit}
+@media (max-width:900px){.uyg-ust{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:700px){.uyg-kartlar{grid-template-columns:minmax(0,1fr);gap:18px}.uyg-sesli{right:15px;top:15px;padding:0 14px;font-size:15px}}
+@media (prefers-reduced-motion:reduce){.uyg-telefon{transition:none}.uyg-kare img{transition:none}.uyg-kartlar li:hover .uyg-kare img{transform:none}}
+
+/* Atomica App: kayan oyun şeridi (kapak, üzerine gelince oyun içi mini video) */
+.oyun-seridi{position:relative;margin-top:32px}
+.os-oklar{position:absolute;right:0;top:-80px;display:flex;gap:10px}
+.os-oklar[hidden]{display:none}
+.os-ok{width:50px;height:50px;border:0;border-radius:50%;background:var(--lacivert);color:#fff;display:grid;place-items:center;cursor:pointer;transition:background .2s}
+.os-ok:hover{background:#04759c}
+.os-ray{list-style:none;margin:0 -10px;padding:10px 10px 14px;display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-left:10px;scrollbar-width:none}
+.os-ray::-webkit-scrollbar{display:none}
+.os-ray li{flex:0 0 calc((100% - 66px) / 3.3);scroll-snap-align:start}
+.os-ray a{display:block;color:inherit;text-decoration:none;border-radius:20px}
+.os-kapak{position:relative;display:block;aspect-ratio:16/9;border-radius:20px;overflow:hidden;background:var(--lacivert-derin);transition:box-shadow .25s,transform .25s}
+.os-kapak img,.os-kapak video{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
+.os-kapak video{opacity:0;transition:opacity .3s}
+.os-ray a.oynuyor video{opacity:1}
+.os-ray a:hover .os-kapak,.os-ray a:focus-visible .os-kapak{transform:translateY(-4px);box-shadow:0 0 0 4px var(--amber)}
+.os-tur{position:absolute;left:12px;top:12px;padding:5px 12px;border-radius:999px;background:#fff;color:var(--lacivert);font-size:14px;font-weight:600}
+.os-ray h3{margin:16px 4px 0;font-size:21px}
+.os-ray p{margin:6px 4px 0;color:var(--yazi-ikincil);font-size:15.5px;line-height:1.5}
+@media (max-width:1080px){.os-oklar{position:static;justify-content:flex-end;margin:-8px 0 12px}.os-ray li{flex-basis:calc((100% - 44px) / 2.3)}}
+@media (max-width:700px){.os-ray{gap:16px}.os-ray li{flex-basis:80%}}
+@media (prefers-reduced-motion:reduce){.os-kapak,.os-kapak video{transition:none}}
+
+/* Atomica App: veli, öğretmen ve okul kartları (düğme önde) */
+.uyg-uclu{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.uyg-uclu li{display:flex;flex-direction:column;border-radius:26px;padding:12px;background:var(--amber);color:var(--lacivert-derin)}
+.uyg-uclu li:nth-child(2){background:#0a8570;color:#fff}
+.uyg-uclu li:nth-child(3){background:var(--lacivert);color:#fff}
+.uk-gorsel{border-radius:16px;overflow:hidden;aspect-ratio:4/3}
+.uk-gorsel img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.uyg-uclu li:hover .uk-gorsel img{transform:scale(1.04)}
+.uyg-uclu h3{margin:22px 12px 0;font-size:clamp(21px,2vw,26px);line-height:1.2;color:inherit}
+.uyg-uclu p{margin:10px 12px 22px;font-size:16.5px;line-height:1.55;color:inherit}
+.uyg-uclu .dugme{margin-top:auto;justify-content:center;text-align:center;min-height:62px;padding:12px 18px;border-radius:18px;font-size:19px;line-height:1.2}
+.dugme-beyaz{background:#fff;color:#07604f}
+.uyg-uclu .dugme:hover{transform:translateY(-2px);box-shadow:0 12px 22px -10px rgba(5,8,40,.6)}
+@media (max-width:960px){.uyg-uclu{grid-template-columns:minmax(0,1fr);gap:18px}}
+@media (min-width:620px) and (max-width:960px){.uyg-uclu li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);grid-template-rows:auto 1fr auto;column-gap:14px}.uk-gorsel{grid-row:1/4}.uyg-uclu .dugme{margin:0 8px 8px}}
+@media (prefers-reduced-motion:reduce){.uk-gorsel img{transition:none}.uyg-uclu li:hover .uk-gorsel img{transform:none}}
+
+/* Atomica App: öğrenme döngüsü (adalar ve fareyi takip eden maskot; görseller Figma'daki ünite ekranından) */
+.dongu{position:relative;margin-top:36px;border-radius:26px;overflow:hidden;background:#0b0d21;color:#fff;aspect-ratio:1180/615}
+.dg-zemin{position:absolute;inset:0;width:100%;height:100%}
+.dg-adalar{list-style:none;margin:0;padding:0;position:absolute;inset:0}
+.dg-ada{position:absolute;padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer;border-radius:20px}
+.dg-ada:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.dg-ada img{position:absolute;height:auto;max-width:none;transform-origin:50% 88%;transition:transform .45s cubic-bezier(.2,1.5,.4,1)}
+.dg-cam{position:absolute;transition:transform .45s ease,opacity .35s ease}
+.dg-no{position:absolute;left:50%;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;display:grid;place-items:center;background:#fff;color:var(--lacivert);font-size:18px;font-weight:700;transition:background .2s,transform .3s}
+.dg-gizli{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.secili .dg-ada img{transform:scale(1.1)}
+.secili .dg-cam{transform:translateY(-34px);opacity:0}
+.secili .dg-no{background:var(--amber);transform:scale(1.15)}
+.dg-balon{position:absolute;z-index:3;width:290px;padding:15px 18px 16px;border-radius:18px;background:#fff;color:var(--yazi);pointer-events:none;opacity:0;visibility:hidden;transform:translateY(10px) scale(.96);transition:opacity .22s,transform .3s cubic-bezier(.2,1.4,.4,1),visibility 0s .22s}
+.secili .dg-balon{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+.dg-balon h3{margin:0;font-size:18px;line-height:1.25;color:var(--lacivert)}
+.dg-balon p{margin:6px 0 0;font-size:15px;line-height:1.45;color:var(--yazi-ikincil)}
+.dg-maskot{position:absolute;left:0;top:0;z-index:4;width:84px;pointer-events:none;will-change:transform}
+.dg-maskot>div{position:relative;transform-origin:50% 100%;animation:dg-nefes 1.6s ease-in-out infinite}
+.dg-maskot img{display:block;width:100%;height:auto}
+.dg-maskot svg{position:absolute;inset:0;width:100%;height:100%;fill:#221f45}
+.dg-bebek{fill:#01cbd5}
+@keyframes dg-nefes{50%{transform:scale(1.04,.95)}}
+@media (max-width:1080px){
+.dongu{aspect-ratio:auto;padding:20px}
+.dg-zemin,.dg-cam{display:none}
+.dg-adalar{position:static;display:grid;gap:12px}
+.dg-adalar li{display:grid;grid-template-columns:clamp(92px,15vw,124px) minmax(0,1fr);gap:18px;align-items:center;padding:10px 14px 10px 6px;border-radius:18px;transition:background .3s}
+.dg-adalar li.secili{background:rgba(255,255,255,.09)}
+.dg-ada,.dg-ada img{position:relative;left:auto!important;top:auto!important;width:100%!important;height:auto!important}
+.dg-ada img{display:block;margin-top:-36%}
+.dg-no{left:12%;top:86%!important}
+.dg-balon{position:static;width:auto;padding:0;background:none;color:#fff;opacity:1;visibility:visible;transform:none}
+.dg-balon h3{color:#fff;font-size:19px}
+.dg-balon p{color:#d5d9f2;font-size:16px}
+.dg-maskot{width:46px}
+}
+@media (prefers-reduced-motion:reduce){.dg-ada img,.dg-cam,.dg-no,.dg-balon{transition:none}.dg-maskot>div{animation:none}}
+
+/* Atomica App: oyun şeridi koyu, veli/öğretmen/okul kartları açık mavi zeminde */
+main > .bolum.uyg-oyunlar:not(.beyaz):not(.tabela){background:var(--lacivert-derin);color:#fff}
+main > .bolum.uyg-kimler:not(.beyaz):not(.tabela){background:#cfe8f3}
+main > .bolum.uyg-oyunlar:not(.beyaz):not(.tabela):not(.degerlendirme):not(.mt),
+main > .bolum.uyg-kimler:not(.beyaz):not(.tabela):not(.degerlendirme):not(.mt){background-image:none}
+.uyg-oyunlar h2,.uyg-oyunlar h3{color:#fff}
+.uyg-oyunlar .giris,.uyg-oyunlar .os-ray p{color:#c9cff0}
+.uyg-oyunlar .os-ok{background:#fff;color:var(--lacivert)}
+.uyg-oyunlar .os-ok:hover{background:var(--amber)}
+.uyg-oyunlar a:focus-visible,.uyg-oyunlar button:focus-visible{outline-color:#fff}
+
+/* Atomica App: bilimsel temel ve güven rozetleri */
+main > .bolum.uyg-bilim:not(.beyaz):not(.tabela){background:#cfe8f3}
+main > .bolum.uyg-bilim:not(.beyaz):not(.tabela):not(.degerlendirme):not(.mt){background-image:none}
+.bl-ikili,.guven{list-style:none;padding:0;display:grid}
+.bl-ikili{margin:32px 0 0;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.bl-ikili li{display:grid;grid-template-columns:minmax(0,1fr) minmax(130px,200px);gap:20px;align-items:center;border-radius:26px;padding:28px 26px;background:#0a8570;color:#fff}
+.bl-ikili li:nth-child(2){background:var(--lacivert)}
+.bl-ikili h3{font-size:clamp(21px,2vw,26px);line-height:1.2;color:inherit}
+.bl-ikili p{margin-top:10px;font-size:16.5px;color:inherit}
+.bl-ikili svg{display:block;width:100%;height:auto}
+.guven{margin:24px 0 0;padding:32px 14px;border-radius:26px;background:#fff;grid-template-columns:repeat(5,minmax(0,1fr))}
+.guven li{padding:0 14px;text-align:center}
+.gv-logo{height:112px;display:grid;place-items:center}
+.gv-logo svg{width:104px;height:104px}
+.gv-logo img{display:block;height:112px;width:auto;max-width:100%;object-fit:contain}
+.gv-logo .gv-genis{height:auto;width:100%;max-width:210px}
+.guven h3{margin-top:18px;font-size:18px;line-height:1.25}
+.guven p{margin-top:6px;font-size:15px;line-height:1.45;color:var(--yazi-ikincil)}
+@media (max-width:1080px){.bl-ikili li{grid-template-columns:1fr;align-content:start}.bl-ikili svg{max-width:200px;grid-row:1}.guven{display:flex;flex-wrap:wrap;justify-content:center;row-gap:30px}.guven li{flex:0 0 33.33%}}
+@media (max-width:760px){.bl-ikili{grid-template-columns:1fr}}
+@media (max-width:600px){.bl-ikili li{padding:22px}
+.guven{display:grid;grid-template-columns:1fr;padding:22px 18px;row-gap:22px}.guven li{display:grid;grid-template-columns:104px 1fr;gap:16px;align-items:center;padding:0;text-align:left}
+.gv-logo{height:auto}.gv-logo svg{width:84px;height:84px}.gv-logo img{height:92px}.guven h3{margin-top:0}}
+
+/* Atomica App: öğrenci raporu videosu */
+.uyg-veli .yan-yana{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr)}
+.uyg-veli .satirlar{padding-left:0}
+.rapor-video{position:relative;padding:clamp(8px,1vw,14px);border-radius:clamp(18px,2vw,28px);background:#14172b;box-shadow:inset 0 0 0 2px #4a5078,0 26px 44px -26px rgba(10,16,66,.7)}
+.rapor-video video{display:block;width:100%;height:auto;aspect-ratio:16/10;border-radius:clamp(10px,1.2vw,16px);background:#1e1d2c}
+.rv-dugme{position:absolute;right:26px;bottom:26px;width:44px;height:44px;border:0;border-radius:50%;background:#fff;color:var(--lacivert);display:grid;place-items:center;cursor:pointer}
+.rv-dugme:hover{background:var(--amber)}
+.rapor-video .rv-dur,.rapor-video.oynuyor .rv-oynat{display:none}
+.rapor-video.oynuyor .rv-dur{display:inline}
+@media (max-width:900px){.uyg-veli .yan-yana{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){.rv-dugme{right:-6px;bottom:-14px;box-shadow:0 0 0 3px #14172b}}

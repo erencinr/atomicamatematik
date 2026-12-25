@@ -364,4 +364,130 @@
     f.classList.remove('gonderildi');
     f.querySelector('input').focus();
   }));
+
+  // Atomica App tanıtım videosu: görünürken sessiz oynar, düğme baştan sesli başlatır
+  document.querySelectorAll('.uyg-ekran').forEach(kutu => {
+    const v = kutu.querySelector('video'), dugme = kutu.querySelector('.uyg-sesli');
+    let kendisiDurdu = false, elleDurdu = false;
+    dugme.hidden = false;
+    dugme.addEventListener('click', () => { v.muted = false; v.loop = false; v.currentTime = 0; v.play(); v.focus(); });
+    // Sesli izlerken telefon çekilir; duraklayınca ya da ses kapanınca geri gelir
+    const telefon = () => kutu.parentElement.classList.toggle('sesli', !v.muted && !v.paused);
+    ['volumechange', 'play', 'pause', 'ended'].forEach(o => v.addEventListener(o, telefon));
+    v.addEventListener('volumechange', () => { dugme.hidden = !v.muted; });
+    v.addEventListener('pause', () => { elleDurdu = !kendisiDurdu; kendisiDurdu = false; });
+    v.addEventListener('play', () => { elleDurdu = false; });
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    new IntersectionObserver(([g]) => {
+      if (g.isIntersecting) { if (!elleDurdu && !v.ended) v.play().catch(() => {}); }
+      else if (!v.paused && v.muted) { kendisiDurdu = true; v.pause(); }
+    }, { threshold: .35 }).observe(v);
+  });
+
+  // Atomica App oyun şeridi: kendiliğinden sağa ve sola kayar; kapağın üzerine gelince oyun içi video oynar
+  document.querySelectorAll('.oyun-seridi').forEach(serit => {
+    const ray = serit.querySelector('.os-ray'), kartlar = [...ray.querySelectorAll('a')];
+    const azHareket = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let yon = 1, bekle = 0, gorunur = false, dokunuluyor = false;
+    serit.querySelector('.os-oklar').hidden = false;
+    const adim = () => ray.children[1].offsetLeft - ray.children[0].offsetLeft;
+    const son = () => ray.scrollWidth - ray.clientWidth;
+    const kay = (y, kac = 1) => {
+      if (y > 0 && ray.scrollLeft >= son() - 4) y = -1, kac = 99;
+      else if (y < 0 && ray.scrollLeft <= 4) y = 1, kac = 99;
+      ray.scrollBy({ left: y * kac * adim(), behavior: azHareket ? 'auto' : 'smooth' });
+    };
+    const oynat = a => {
+      const v = a.querySelector('video');
+      if (!v.src) v.src = v.dataset.src;
+      v.play().then(() => a.classList.add('oynuyor')).catch(() => {});
+    };
+    const durdur = a => { const v = a.querySelector('video'); a.classList.remove('oynuyor'); v.pause(); };
+    serit.querySelectorAll('.os-ok').forEach(d => d.addEventListener('click', () => {
+      yon = +d.dataset.yon; bekle = Date.now() + 9000; kay(yon, innerWidth > 1080 ? 2 : 1);
+    }));
+    kartlar.forEach(a => {
+      a.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') oynat(a); });
+      a.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') durdur(a); });
+      a.addEventListener('focus', () => { if (a.matches(':focus-visible')) oynat(a); });
+      a.addEventListener('blur', () => durdur(a));
+    });
+    // Dokunmatik ekranda üzerine gelme yok: tamamı görünen kapağın videosu oynar
+    if (matchMedia('(hover: none)').matches && !azHareket) {
+      const goz = new IntersectionObserver(l => l.forEach(g => (g.isIntersecting ? oynat : durdur)(g.target)), { threshold: .95 });
+      kartlar.forEach(a => goz.observe(a));
+    }
+    ray.addEventListener('touchstart', () => { dokunuluyor = true; }, { passive: true });
+    ['touchend', 'touchcancel'].forEach(o => ray.addEventListener(o, () => { dokunuluyor = false; bekle = Date.now() + 9000; }, { passive: true }));
+    if (azHareket) return;
+    new IntersectionObserver(([g]) => { gorunur = g.isIntersecting; }, { threshold: .4 }).observe(ray);
+    setInterval(() => {
+      if (!gorunur || document.hidden || dokunuluyor || Date.now() < bekle || serit.matches(':hover') || serit.querySelector(':focus-visible')) return;
+      if (ray.scrollLeft >= son() - 4) yon = -1; else if (ray.scrollLeft <= 4) yon = 1;
+      kay(yon);
+    }, 3200);
+  });
+
+  // Atomica App öğrenme döngüsü: maskot fareyi takip eder, üzerine gelinen adaya konar, açıklaması açılır
+  document.querySelectorAll('.dongu').forEach(kutu => {
+    const adalar = [...kutu.querySelectorAll('.dg-adalar li')], maskot = kutu.querySelector('.dg-maskot'), bebek = kutu.querySelector('.dg-bebek');
+    const azHareket = matchMedia('(prefers-reduced-motion: reduce)').matches, liste = matchMedia('(max-width: 1080px)');
+    let sec = 0, fare = null, adada = true, gorunur = false, son = 0, kare = 0;
+    const yer = { x: 0, y: 0, vx: 0, vy: 0, ilk: true };
+    const hedef = () => {
+      const k = kutu.getBoundingClientRect(), g = maskot.offsetWidth, b = maskot.offsetHeight;
+      if (fare && !adada) return [Math.min(Math.max(fare.x + 16, 4), k.width - g - 4), Math.min(Math.max(fare.y + 10, 4), k.height - b - 4)];
+      const a = adalar[sec].querySelector('.dg-ada').getBoundingClientRect();
+      if (liste.matches) return [a.right - k.left - g * .8, a.bottom - k.top - b - 6];
+      const s = getComputedStyle(adalar[sec]), x = parseFloat(s.getPropertyValue('--x')) / 100 * k.width, y = parseFloat(s.getPropertyValue('--y')) / 100 * k.height;
+      return [x + (sec === 4 ? -1 : 1) * k.width * .062 - g / 2, y - b];
+    };
+    const ciz = () => {
+      kare = 0;
+      const [hx, hy] = hedef();
+      if (yer.ilk || azHareket) { yer.x = hx; yer.y = hy; yer.vx = yer.vy = 0; yer.ilk = false; }
+      yer.vx = (yer.vx + (hx - yer.x) * .028) * .8; yer.vy = (yer.vy + (hy - yer.y) * .028) * .8;
+      yer.x += yer.vx; yer.y += yer.vy;
+      maskot.style.transform = `translate(${yer.x.toFixed(1)}px,${yer.y.toFixed(1)}px) rotate(${Math.max(-22, Math.min(22, yer.vx * 1.8)).toFixed(1)}deg)`;
+      const ex = fare ? fare.x - yer.x - maskot.offsetWidth / 2 : yer.vx * 40, ey = fare ? fare.y - yer.y - maskot.offsetHeight * .4 : 10, u = Math.max(Math.hypot(ex, ey), 30);
+      bebek.setAttribute('transform', `translate(${(ex / u * 9).toFixed(1)} ${(ey / u * 38).toFixed(1)})`);
+      if (gorunur && Math.abs(hx - yer.x) + Math.abs(hy - yer.y) + Math.abs(yer.vx) + Math.abs(yer.vy) > .3) iste();
+    };
+    const iste = () => { if (!kare) kare = requestAnimationFrame(ciz); };
+    const secAda = i => { sec = i; adalar.forEach((l, n) => l.classList.toggle('secili', n === i)); iste(); };
+    kutu.addEventListener('pointermove', e => {
+      if (e.pointerType !== 'mouse') return;
+      const k = kutu.getBoundingClientRect(); fare = { x: e.clientX - k.left, y: e.clientY - k.top }; son = Date.now();
+      const l = e.target.closest('.dg-adalar li'); adada = !!l || liste.matches;
+      if (l) { const i = adalar.indexOf(l); if (i !== sec) secAda(i); }
+      iste();
+    });
+    kutu.addEventListener('pointerleave', () => { fare = null; adada = true; son = Date.now(); iste(); });
+    adalar.forEach((l, i) => ['focus', 'click'].forEach(o => l.querySelector('button').addEventListener(o, () => { son = Date.now(); secAda(i); })));
+    secAda(0);
+    new IntersectionObserver(([g]) => { gorunur = g.isIntersecting; if (gorunur) iste(); }).observe(kutu);
+    // Listede (telefon ve tablet) ekranın ortasındaki adım seçilir
+    const goz = new IntersectionObserver(l => l.forEach(g => { if (g.isIntersecting && liste.matches) secAda(adalar.indexOf(g.target)); }), { rootMargin: '-45% 0px -45% 0px' });
+    adalar.forEach(l => goz.observe(l));
+    const yenile = () => { yer.ilk = true; iste(); };
+    addEventListener('resize', yenile);
+    kutu.querySelectorAll('img').forEach(r => r.addEventListener('load', yenile));
+    // Kimse dokunmuyorsa maskot adaları sırayla gezer
+    if (!azHareket) setInterval(() => {
+      if (!gorunur || document.hidden || fare || liste.matches || Date.now() - son < 6000 || kutu.querySelector(':focus-visible')) return;
+      secAda((sec + 1) % 5);
+    }, 4500);
+  });
+
+  /* Atomica App: öğrenci raporu videosu ekrana gelince oynar */
+  document.querySelectorAll('.rapor-video').forEach(function (k) {
+    var v = k.querySelector('video'), d = k.querySelector('button'), elle = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function oynat() { var s = v.play(); if (s && s.catch) s.catch(function () {}); }
+    v.addEventListener('play', function () { k.classList.add('oynuyor'); d.setAttribute('aria-label', 'Videoyu durdur'); });
+    v.addEventListener('pause', function () { k.classList.remove('oynuyor'); d.setAttribute('aria-label', 'Videoyu oynat'); });
+    d.addEventListener('click', function () { if (v.paused) { elle = false; oynat(); } else { elle = true; v.pause(); } });
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (g) {
+      if (!g[0].isIntersecting) v.pause(); else if (!elle) oynat();
+    }, { threshold: 0.35 }).observe(k);
+  });
 })();
