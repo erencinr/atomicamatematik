@@ -29,3 +29,9 @@
 @media (max-width:900px){#fark.cf-acik .fk{grid-template-columns:minmax(0,1fr);row-gap:32px}}
 @media (min-width:621px) and (max-width:900px){#fark.cf-acik .fk li{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}#fark.cf-acik .fk .cf-kap{grid-row:1/5;align-self:center}#fark.cf-acik .fk h3{margin-top:0}}
 @media (prefers-reduced-motion:reduce){:is(.ana,.acma) .cf-acik .na-no{transition:none}}
+/* Öğretmen eğitimleri: üstte yapay zekâ tanıtım filmi */
+.sayfa-ust.yz-ust{grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:clamp(26px,3.4vw,52px)}
+.yz-ust .gorsel{max-width:none;width:100%}
+.yz-kap{aspect-ratio:16/9;border:5px solid #fff;box-shadow:0 30px 54px -26px rgba(20,8,60,.8)}
+@media (max-width:900px){.sayfa-ust.yz-ust{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:620px){.yz-kap{aspect-ratio:5/4}}
