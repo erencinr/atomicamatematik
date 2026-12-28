@@ -27,6 +27,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css?v=20261228a">
+<link rel="stylesheet" href="css/cizgi-film.css?v=6">
 </head>
 <body>
 
@@ -100,7 +101,7 @@
 </section>
 </div>
 
-<main>
+<main class="acma">
 <section class="bolum beyaz" aria-labelledby="kim-baslik">
   <div class="ic">
     <h2 id="kim-baslik">Kimler açabilir?</h2>
@@ -122,7 +123,7 @@
   </div>
 </section>
 
-<section class="bolum" aria-labelledby="surec-baslik"><div class="ic">    <h2 id="surec-baslik">Atölye nasıl açılır?</h2>
+<section class="bolum" id="acilis" aria-labelledby="surec-baslik"><div class="ic">    <h2 id="surec-baslik">Atölye nasıl açılır?</h2>
     <ol class="adimlar"><li><h3>Ön görüşme</h3><p>Sizi ve planınızı dinleriz. Ücretsiz.</p></li><li><h3>Uygunluk ve keşif</h3><p>Mekânı görür, atölye planını çıkarırız. <span class="yer-tutucu">[süre]</span></p></li><li><h3>Kurulum ve eğitim</h3><p>Sınıf kurulur, öğretmenler eğitimden geçer.</p></li><li><h3>Açılış</h3><p>Atölye öğrencilere açılır, veliler davet edilir.</p></li></ol>
   </div></section>
 
@@ -153,7 +154,7 @@
 <section class="bolum" aria-labelledby="basvur-baslik">
   <div class="ic">
 <div class="iletisim-duzen"><div>    <h2 id="basvur-baslik">Ücretsiz ön görüşme</h2>
-    <p class="giris">Formu doldurun, sizi arayalım. Atölye tanıtım dosyasını da size gönderelim. <span class="yer-tutucu">[tanıtım dosyası PDF hazırlanacak]</span></p></div><form class="basit-form" data-kaynak="acma_formu" data-selam="Merhaba, Matematik Atölyesi açmak için ön görüşme istiyorum."><div class="iki"><label>Adınız soyadınız<input name="ad" required autocomplete="name"></label><label>Telefon<input name="telefon" type="tel" required autocomplete="tel"></label></div><label>Atölyeyi nerede açmak istiyorsunuz?<select name="acilacak_yer" required><option value="">Seçin</option><option>Okulumda</option><option>Kurs ya da etüt merkezimde</option><option>Kendi mekânımda</option><option>Henüz mekânım yok</option></select></label><div class="iki"><label>Kurum adı (varsa)<input name="kurum"></label><label>İl ve ilçe<input name="yer" required></label></div><div class="iki"><label>E-posta<input name="eposta" type="email" autocomplete="email"></label><label>Göreviniz<input name="gorev" placeholder="Müdür, kurucu, öğretmen..."></label></div><label class="onay-satir"><input type="checkbox" required><span><a href="yasal-kvkk.html" target="_blank">KVKK aydınlatma metnini</a> okudum; bu bilgilerle bana ulaşılmasını kabul ediyorum.</span></label><input class="tuzak" name="web" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="dugme dugme-amber" type="submit" data-panel="Gönder">WhatsApp'tan gönder</button><div class="tamam" role="status" tabindex="-1"><b data-panel="Başvurunuz bize ulaştı">WhatsApp'ta mesajınız hazır</b><p data-panel="Ön görüşme için sizi arayacağız.">Bize ulaşması için WhatsApp'ta gönder düğmesine basın. Mesajınız gelince sizi arayacağız.</p><p data-panel="">WhatsApp açılmadıysa <a class="basit-wa" href="https://wa.me/905447121524" target="_blank" rel="noopener">buradan açın</a>.</p><button type="button" class="basit-duzelt" data-panel="">‹ Bilgileri düzelt</button></div></form></div>
+    <p class="giris">Formu doldurun, sizi arayalım.</p></div><form class="basit-form" data-kaynak="acma_formu" data-selam="Merhaba, Matematik Atölyesi açmak için ön görüşme istiyorum."><div class="iki"><label>Adınız soyadınız<input name="ad" required autocomplete="name"></label><label>Telefon<input name="telefon" type="tel" required autocomplete="tel"></label></div><label>Atölyeyi nerede açmak istiyorsunuz?<select name="acilacak_yer" required><option value="">Seçin</option><option>Okulumda</option><option>Kurs ya da etüt merkezimde</option><option>Kendi mekânımda</option><option>Henüz mekânım yok</option></select></label><div class="iki"><label>Kurum adı (varsa)<input name="kurum"></label><label>İl ve ilçe<input name="yer" required></label></div><div class="iki"><label>E-posta<input name="eposta" type="email" autocomplete="email"></label><label>Göreviniz<input name="gorev" placeholder="Müdür, kurucu, öğretmen..."></label></div><label class="onay-satir"><input type="checkbox" required><span><a href="yasal-kvkk.html" target="_blank">KVKK aydınlatma metnini</a> okudum; bu bilgilerle bana ulaşılmasını kabul ediyorum.</span></label><input class="tuzak" name="web" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="dugme dugme-amber" type="submit" data-panel="Gönder">WhatsApp'tan gönder</button><div class="tamam" role="status" tabindex="-1"><b data-panel="Başvurunuz bize ulaştı">WhatsApp'ta mesajınız hazır</b><p data-panel="Ön görüşme için sizi arayacağız.">Bize ulaşması için WhatsApp'ta gönder düğmesine basın. Mesajınız gelince sizi arayacağız.</p><p data-panel="">WhatsApp açılmadıysa <a class="basit-wa" href="https://wa.me/905447121524" target="_blank" rel="noopener">buradan açın</a>.</p><button type="button" class="basit-duzelt" data-panel="">‹ Bilgileri düzelt</button></div></form></div>
   </div>
 </section>
 
@@ -249,5 +250,6 @@
 <!-- /ORTAK:alt -->
 
 <script src="js/site.js?v=20261228a" defer></script>
+<script src="js/cizgi-film.js?v=7" defer></script>
 </body>
 </html>
