@@ -1457,3 +1457,19 @@ html:has(.basvuru[open]){overflow:hidden}
 .pk-kart .dugme{margin-top:auto;justify-content:center;text-align:center}
 @media (max-width:1080px){.pk-ust{grid-template-columns:1fr}}
 @media (max-width:560px){.pk-kartlar{grid-template-columns:1fr}}
+
+/* Ana sayfa: atölyeden sessiz videolar */
+.av-bas{display:flex;align-items:flex-end;justify-content:space-between;gap:16px 24px}
+.av-bas p{margin-top:8px;font-size:18px;color:var(--yazi-ikincil)}
+.av-dugmeler{display:flex;gap:10px;flex:none}
+.av-dugmeler[hidden]{display:none}
+.av-dur .av-o,.av-dur.durdu .av-d{display:none}
+.av-dur.durdu .av-o{display:inline}
+.av-ray{list-style:none;margin:10px 0 0;padding:16px 0 0;display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none}
+.av-ray::-webkit-scrollbar{display:none}
+.av-ray:focus-visible{outline:3px solid var(--amber);outline-offset:4px}
+.av-ray li{position:relative;box-sizing:border-box;flex:0 0 calc((100% - 36px) / 2.5);scroll-snap-align:start;padding:5px;border-radius:18px;background:linear-gradient(var(--amber),var(--amber)) 0 100%/100% 20px no-repeat,linear-gradient(90deg,var(--mor) 50%,#0293c4 50%)}
+.av-ray li img{position:absolute;left:50%;top:-14px;width:34px;height:34px;padding:5px;box-sizing:border-box;border-radius:50%;background:#fff;transform:translateX(-50%)}
+.av-ray video{display:block;box-sizing:border-box;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border:2px solid #fff;border-radius:13px;background:#d3ecf7}
+@media (max-width:900px){.av-ray li{flex-basis:calc((100% - 18px) / 1.6)}}
+@media (max-width:620px){.av-ray{gap:12px}.av-ray li{flex-basis:86%}.av-bas p{font-size:16.5px}.av-dugmeler .os-ok:not(.av-dur){display:none}}

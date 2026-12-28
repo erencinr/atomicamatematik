@@ -599,6 +599,31 @@
     }, { threshold: 0.35 }).observe(k);
   });
 
+  /* Ana sayfa: atölye videoları ekrandayken sessiz oynar; bir düğme hepsini durdurur */
+  document.querySelectorAll('.av-ray').forEach(ray => {
+    const kap = ray.closest('section'), dur = kap.querySelector('.av-dur'), videolar = [...ray.querySelectorAll('video')];
+    const azHareket = matchMedia('(prefers-reduced-motion: reduce)').matches, gorunen = new Set();
+    let durdu = azHareket;
+    const yenile = () => {
+      dur.classList.toggle('durdu', durdu);
+      dur.setAttribute('aria-label', durdu ? 'Videoları oynat' : 'Videoları durdur');
+      videolar.forEach(v => {
+        if (durdu || !gorunen.has(v)) return v.pause();
+        if (!v.src) v.src = v.dataset.src;
+        const s = v.play(); if (s && s.catch) s.catch(() => {});
+      });
+    };
+    kap.querySelector('.av-dugmeler').hidden = false;
+    dur.addEventListener('click', () => { durdu = !durdu; yenile(); });
+    kap.querySelectorAll('[data-yon]').forEach(d => d.addEventListener('click', () => {
+      const adim = ray.children[1].offsetLeft - ray.children[0].offsetLeft;
+      ray.scrollBy({ left: d.dataset.yon * adim * 2, behavior: azHareket ? 'auto' : 'smooth' });
+    }));
+    const goz = new IntersectionObserver(l => { l.forEach(g => gorunen[g.isIntersecting ? 'add' : 'delete'](g.target)); yenile(); }, { threshold: .3 });
+    videolar.forEach(v => goz.observe(v));
+    yenile();
+  });
+
   /* Atölyede öğrenme: ders videosu ekrandayken sessiz oynar; altındaki cümleler videoyla birlikte ilerler */
   const dersFilm = document.getElementById('ders-film');
   if (dersFilm) {
