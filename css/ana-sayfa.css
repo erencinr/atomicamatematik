@@ -6,44 +6,35 @@ main.ana > .bolum.ton:not(.beyaz):not(.tabela):not(.degerlendirme){background:va
 .ana .form{box-shadow:0 24px 48px -32px rgba(10,16,66,.45)}
 .ana .yan-yana img{border-radius:22px}
 
-/* Ürünlerimiz: beş renkli panel. Üstüne gelinen ya da odaklanan panel açılır (js/ana-sayfa.js), panelin tamamı bağlantıdır.
-   Fotoğraflar rötuşlandı, fonları saydam (img/pn-*.webp); renk ve şekiller arkadan görünür. */
+/* Programlarımız: beş açık kart yan yana; dar ekranda yana kaydırılır.
+   Fotoğrafların fonu saydam (img/pn-*.webp); renk ve şekil arkadan görünür. */
 .pn-bas{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 24px}
 .pn-bas p{font-size:20px;font-weight:600;color:var(--lacivert)}
-.pn{list-style:none;margin:26px 0 0;padding:0;display:flex;gap:10px;height:372px}
-.pn li{flex:1 1 0;min-width:0;transition:flex-grow .5s cubic-bezier(.22,.8,.24,1)}
-.pn li.acik{flex-grow:2.75}
-.pn a{position:relative;display:block;height:100%;overflow:hidden;border-radius:24px;background:var(--r1);color:var(--ya,#fff);text-decoration:none}
-.pn a:focus-visible{outline:3px solid var(--lacivert);outline-offset:3px}
-.pn-sahne{position:absolute;inset:0 0 124px;overflow:hidden}
-.pn-sahne svg.pn-sekil{position:absolute;height:250px;width:250px;bottom:-14px;fill:var(--r2);left:50%;transform:translateX(-50%);transition:transform .6s cubic-bezier(.22,.8,.24,1)}
-.pn li.acik .pn-sekil{transform:translateX(-50%) scale(1.12) rotate(var(--don,0deg))}
+.pn{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(6,auto);gap:0 14px}
+.pn>li{grid-row:span 6;display:grid;grid-template-rows:subgrid;overflow:hidden;border-radius:22px;background:#fff;box-shadow:0 0 0 1.5px var(--cizgi)}
+.pn-sahne{position:relative;display:block;height:180px;overflow:hidden;background:var(--r1)}
+.pn-sahne svg.pn-sekil{position:absolute;height:230px;width:230px;bottom:-20px;fill:var(--r2);left:50%;transform:translateX(-50%)}
 .pn-sahne>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-/* Çevrimiçi atölye: panel kapalıyken telefonda, açıkken bilgisayarda görüşme */
-.pn-sahne .pn-laptop,.pn-sahne .pn-telefon{position:absolute;left:50%;transform:translateX(-50%);transition:opacity .3s,transform .5s cubic-bezier(.22,.8,.24,1)}
-.pn-sahne .pn-laptop{bottom:4px;height:236px;width:330px;opacity:0}
-.pn-sahne .pn-telefon{bottom:0;height:224px;width:132px}
-.pn li.acik .pn-laptop{opacity:1}.pn li.acik .pn-telefon{opacity:0;transform:translate(-50%,40px)}
-.pn-yazi{position:absolute;left:0;right:0;bottom:0;height:124px;padding:16px 18px;background:var(--r1)}
-.pn h3{font-size:22px;line-height:1.12;color:inherit;max-width:9em}
-.pn li.acik h3{max-width:none;font-size:27px;white-space:nowrap}
-.pn-yer{position:absolute;left:18px;bottom:17px;font-size:15px;font-weight:600;transition:opacity .2s}
-.pn-ac{position:absolute;left:18px;bottom:17px;width:250px;font-size:16px;line-height:1.35;opacity:0;transition:opacity .15s}
-.pn-dg{position:absolute;right:18px;bottom:18px;padding:12px 18px;border-radius:999px;background:var(--dz,#fff);color:var(--dy,#0f1757);font-size:15.5px;font-weight:700;white-space:nowrap;opacity:0;transition:opacity .15s}
-.pn li.acik .pn-yer{opacity:0}.pn li.acik .pn-ac,.pn li.acik .pn-dg{opacity:1;transition:opacity .3s .22s}
-@media(max-width:1100px){
- .pn{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));height:auto;gap:10px}.pn li,.pn li.acik{flex:none;height:132px}
- .pn a{border-radius:20px}
- .pn-sahne{inset:0 0 0 auto;width:44%}
- .pn-sahne svg.pn-sekil,.pn li.acik .pn-sekil{height:150px;width:150px;transform:translateX(-50%)}
- .pn-sahne>img{-webkit-mask-image:linear-gradient(90deg,transparent,#000 28%);mask-image:linear-gradient(90deg,transparent,#000 28%)}
- .pn-sahne .pn-laptop{height:114px;width:160px;opacity:1}.pn-sahne .pn-telefon{display:none}
- .pn-yazi{right:42%;top:0;height:auto;padding:16px 0 14px 18px;background:none;display:flex;flex-direction:column;justify-content:center}
- .pn h3,.pn li.acik h3{font-size:22px;max-width:none;white-space:normal}
- .pn-yer,.pn-dg{display:none}.pn-ac{position:static;width:auto;opacity:1;margin-top:5px;font-size:15px}
+.pn-sahne .pn-laptop{position:absolute;left:50%;top:50%;width:84%;height:auto;transform:translate(-50%,-50%)}
+.pn-yazi{grid-row:span 5;display:grid;grid-template-rows:subgrid;padding:16px 16px 18px}
+.pn h3{font-size:21px;line-height:1.15;color:var(--lacivert)}
+.pn-et{display:flex;flex-wrap:wrap;gap:5px;align-content:start;margin-top:9px}
+.pn-et span{padding:4px 8px;border-radius:8px;background:color-mix(in srgb,var(--r1) 14%,#fff);color:var(--v);font-size:13px;font-weight:700}
+.pn-oz{margin-top:11px;font-size:16px;line-height:1.4;font-weight:600;color:var(--yazi)}
+.pn-md{list-style:none;margin:10px 0 18px;padding:0;display:grid;align-content:start;gap:6px;font-size:15px;line-height:1.4;color:var(--yazi-ikincil)}
+.pn-md li{position:relative;padding-left:23px}
+.pn-md li::before{content:"";position:absolute;left:1px;top:.28em;width:13px;height:7px;border:solid var(--v);border-width:0 0 2.6px 2.6px;transform:rotate(-45deg)}
+.pn-dg a{display:block;padding:12px 10px;border-radius:999px;text-align:center;font-size:16px;font-weight:700;text-decoration:none;background:var(--lacivert);color:#fff}
+.pn-dg a:hover{background:#26307d}
+.pn-dg a:focus-visible{outline:3px solid var(--mavi);outline-offset:2px}
+.pn-ucret{margin-top:18px;font-size:17px;color:var(--yazi)}
+.pn-ucret a{font-weight:700;color:var(--lacivert)}
+/* Tablet ve telefonda yana kaydırılır, sonraki kartın kenarı görünür */
+@media(max-width:1099px){
+ .pn{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(290px,80vw);gap:0 12px;margin-inline:-20px;padding:2px 20px 6px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:20px;scrollbar-width:none}
+ .pn::-webkit-scrollbar{display:none}
+ .pn>li{scroll-snap-align:start}
 }
-@media(min-width:720px) and (max-width:1100px){.pn li:first-child{grid-column:1/-1}}
-@media(prefers-reduced-motion:reduce){.pn *,.pn li{transition:none!important}}
 
 /* Farkımız ne?: aynı çizimler, açık zeminde */
 .ana .fark-tahta h2{background:var(--ton);box-shadow:0 0 0 .18em var(--ton)}
