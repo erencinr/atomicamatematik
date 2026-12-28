@@ -355,7 +355,6 @@ p{margin:0;text-wrap:pretty}
 @media (prefers-reduced-motion:reduce){.davet{transition:none}}
 
 /* Taslak notu */
-.taslak{background:#fff4d6;color:#5a4300;font-size:14px;text-align:center;padding:8px var(--kenar)}
 
 /* ---------- İç sayfalar ---------- */
 .sayfa-vitrin{height:auto;min-height:0;padding:132px 0 76px}

@@ -1,0 +1,29 @@
+/* Ana sayfa çizgi filmleri (js/cizgi-film.js). Film yüklenmezse eski çizimler görünür. */
+.cf-kap{position:relative;overflow:hidden;border-radius:22px;background:#43206f;box-shadow:0 24px 40px -28px rgba(20,8,60,.75)}
+.cf-tuval{position:absolute;inset:0;width:100%;height:100%;display:block}
+#fark.cf-acik .fk{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(18px,2.2vw,30px);margin-top:26px}
+#fark.cf-acik .fk .cf-kap{aspect-ratio:4/3;width:100%}
+#fark.cf-acik .fk h3{margin-top:18px}
+.cf-sar{display:grid;grid-template-columns:minmax(0,2.35fr) minmax(0,1fr);gap:clamp(24px,3vw,44px);margin-top:24px;align-items:start}
+.cf-surec{aspect-ratio:16/9}
+/* Adımlar kutusuz: ince bir çizgi filmle birlikte dolar */
+.ana .cf-acik .na-adimlar{display:grid;grid-template-columns:none;gap:0;margin:0;padding:0}
+.ana .cf-acik .na-adimlar li{--adim:#ffaa00;position:relative;display:grid;grid-template-columns:28px minmax(0,1fr);column-gap:14px;align-items:start;padding:0 0 22px;background:none;border-radius:0;box-shadow:none;cursor:pointer}
+.ana .cf-acik .na-adimlar li:last-child{padding-bottom:0}
+.ana .cf-acik .na-adimlar li:nth-child(2){--adim:#7446cf}.ana .cf-acik .na-adimlar li:nth-child(3){--adim:#0f9472}
+.ana .cf-acik .na-adimlar li::before,.ana .cf-acik .na-adimlar li::after{content:"";position:absolute;left:13px;top:34px;bottom:6px;width:2px;border-radius:2px;background:#dcdff0}
+.ana .cf-acik .na-adimlar li::after{background:var(--adim);transform:scaleY(var(--dolu,0));transform-origin:top}
+.cf-acik .uk-gorsel{display:none}
+.ana .cf-acik .na-no{position:static;grid-row:1/4;width:28px;height:28px;font-size:14px;background:#e6e9f7;color:var(--lacivert);box-shadow:none;transition:background .35s,color .35s}
+.ana .cf-acik .etkin .na-no{background:var(--adim);color:#fff}.ana .cf-acik .etkin:first-child .na-no{color:var(--lacivert)}
+.ana .cf-acik .na-adimlar :is(h3,p,.dugme){grid-column:2;margin:0;padding:0}
+.ana .cf-acik .na-adimlar h3{font-size:16.5px;line-height:1.3;padding-top:3px}
+.ana .cf-acik .na-adimlar p{font-size:14px;line-height:1.5;margin-top:4px}
+.ana .cf-acik .na-adimlar .dugme{justify-self:start;min-height:32px;background:none;color:var(--lacivert);font-size:14px;border-radius:4px;box-shadow:none;text-decoration:underline;text-underline-offset:.3em;text-decoration-thickness:2px;text-decoration-color:var(--adim)}
+.cf-dur{position:absolute;right:12px;bottom:12px;width:44px;height:44px;border:0;border-radius:50%;background:rgba(20,8,60,.55);display:grid;place-items:center;cursor:pointer}
+.cf-dur svg{width:22px;height:22px;fill:#fff}.cf-dur:focus-visible{outline:3px solid #ffaa00;outline-offset:2px}
+@media (max-width:960px){.cf-sar{grid-template-columns:minmax(0,1fr)}.ana .cf-acik .na-adimlar .dugme{min-height:44px}.ana .cf-acik .na-adimlar li{padding-bottom:16px}.ana .cf-acik .na-adimlar p{font-size:15px}.ana .cf-acik .na-adimlar h3{font-size:18px}}
+@media (max-width:620px){.cf-surec{aspect-ratio:5/4;margin:0 calc(var(--kenar)*-1);border-radius:0}}
+@media (max-width:900px){#fark.cf-acik .fk{grid-template-columns:minmax(0,1fr);row-gap:32px}}
+@media (min-width:621px) and (max-width:900px){#fark.cf-acik .fk li{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}#fark.cf-acik .fk .cf-kap{grid-row:1/5;align-self:center}#fark.cf-acik .fk h3{margin-top:0}}
+@media (prefers-reduced-motion:reduce){.ana .cf-acik .na-no{transition:none}}
