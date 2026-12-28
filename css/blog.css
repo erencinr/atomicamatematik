@@ -1,0 +1,35 @@
+/* Blog yazıları: okuma sütunu, yanda içindekiler */
+.sayfa-ust .gorsel img[src$=".svg"]{width:100%;aspect-ratio:16/9;border-radius:var(--r)}
+.yz-tarih{margin-top:18px;font-size:14.5px;color:rgba(255,255,255,.9)}
+.yz-duzen{display:grid;grid-template-columns:minmax(0,1fr) 288px;gap:clamp(32px,5vw,72px);align-items:start}
+.yz{max-width:720px;font-size:17.5px;line-height:1.65}
+.yz h2{font-size:clamp(23px,2.2vw,28px);line-height:1.2;margin-top:44px;scroll-margin-top:100px}
+.yz > h2:first-child{margin-top:0}
+.yz p{margin-top:14px}
+.yz a,.yz-kaynak a{color:var(--mor);font-weight:500}
+.yz ul,.yz ol{margin:14px 0 0;padding-left:1.35em}
+.yz li{margin-top:8px;padding-left:4px}
+.yz li::marker{color:var(--mor);font-weight:600}
+.yz-tablo{margin-top:18px;overflow-x:auto}
+.yz table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.45;font-variant-numeric:tabular-nums}
+.yz th,.yz td{text-align:left;vertical-align:top;padding:12px 16px 12px 0;border-bottom:1px solid var(--cizgi)}
+.yz thead th{font-size:14.5px;font-weight:600;color:var(--yazi-ikincil);border-bottom:2px solid var(--lacivert)}
+.yz tbody th{font-weight:500}
+.yz-soru{margin-top:16px;padding:20px 22px;border-radius:var(--r);background:#fff6e0}
+.yz-soru p{margin:0;font-weight:500}
+.yz-kaynak{margin-top:48px;padding-top:20px;border-top:1px solid var(--cizgi);font-size:15px;color:var(--yazi-ikincil)}
+.yz-kaynak h2{font-size:18px;margin:0;color:var(--yazi)}
+.yz-yan{position:sticky;top:104px;display:grid;gap:28px}
+.yz-yan h2{font-size:17px;line-height:1.25}
+.yz-yan nav ul{list-style:none;margin:10px 0 0;padding:0}
+.yz-yan nav a{display:block;padding:6px 0;font-size:15px;line-height:1.35;color:var(--yazi-ikincil);text-decoration:none}
+.yz-yan nav a:hover{color:var(--mor);text-decoration:underline}
+.yz-davet{padding:20px;border-radius:var(--r);background:var(--zemin);font-size:15px}
+.yz-davet p{margin:8px 0 16px;color:var(--yazi-ikincil)}
+.yz-davet .dugme{font-size:15px}
+@media (max-width:960px){
+  .yz-duzen{grid-template-columns:minmax(0,1fr)}
+  .yz-yan{position:static}
+  .yz-yan nav{display:none}
+}
+@media (max-width:640px){.yz th,.yz td{padding-right:12px}.yz table{font-size:15px}}
