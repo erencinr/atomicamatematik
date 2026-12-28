@@ -443,6 +443,22 @@
     f.querySelector('input').focus();
   }));
 
+  // Atölye açın sayfası: açanların videoları düğmeyle başlar; biri başlayınca öteki durur
+  const acanlar = [...document.querySelectorAll('.acan-videolar video')];
+  acanlar.forEach(v => {
+    const dugme = v.closest('.slayt-video').querySelector('.video-oynat');
+    v.controls = false; dugme.hidden = false;
+    const bas = () => { if (!v.controls) v.play().catch(() => { v.controls = true; dugme.hidden = true; }); };
+    dugme.addEventListener('click', bas);
+    v.addEventListener('click', bas);
+    v.addEventListener('play', () => {
+      const odak = document.activeElement === dugme;
+      acanlar.forEach(o => { if (o !== v) o.pause(); });
+      v.controls = true; dugme.hidden = true; if (odak) v.focus();
+    });
+    v.addEventListener('ended', () => { const odak = document.activeElement === v; v.controls = false; v.load(); dugme.hidden = false; if (odak) dugme.focus(); });
+  });
+
   // Atomica App tanıtım videosu: görünürken sessiz oynar, düğme baştan sesli başlatır
   document.querySelectorAll('.uyg-ekran').forEach(kutu => {
     const v = kutu.querySelector('video'), dugme = kutu.querySelector('.uyg-sesli');

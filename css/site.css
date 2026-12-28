@@ -970,6 +970,15 @@ input.tuzak{position:absolute!important;left:-9999px;width:1px!important;height:
 .slayt-video .video-oynat:hover{background:#f1ecfb}
 @media (max-width:900px){.gorsel.slayt-video{margin-top:22px!important}.slayt-video video{width:min(400px,calc(100vw - 2 * var(--kenar) - 34px))}}
 
+/* Atölye açın sayfası: slider'daki iki tanıtım videosu yan yana */
+.acanlar{display:grid;grid-template-columns:minmax(240px,1fr) auto;gap:clamp(32px,5vw,72px);align-items:center}
+.acanlar .dugme{margin-top:26px}
+.acan-videolar{display:flex;gap:28px;padding-top:28px}
+.acan-videolar .gorsel.slayt-video{position:relative;margin:0!important;box-shadow:0 24px 44px -26px rgba(10,16,66,.6)}
+.acan-videolar .slayt-video video{width:clamp(250px,24vw,320px)}
+@media (max-width:1080px){.acanlar{grid-template-columns:minmax(0,1fr)}.acan-videolar{justify-content:center}}
+@media (max-width:700px){.acan-videolar{flex-direction:column;align-items:center;gap:52px}.acan-videolar .slayt-video video{width:min(340px,calc(100vw - 2 * var(--kenar) - 34px))}}
+
 /* Atomica App: üstte tanıtım videosu */
 .uyg-ust{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(26px,3vw,40px)}
 .uyg-ust h1{font-size:clamp(28px,2.85vw,40px);line-height:1.14;text-wrap:balance}
